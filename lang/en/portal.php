@@ -297,12 +297,11 @@ return [
     'count_suffix' => '',   // unit suffix after bold number (mobile monthly)
 
     // Korean abbreviated amount (abbrevKrw) — eok = 10^8, man = 10^4.
-    // English has no clean 10^4 suffix, so the man-group keeps a trailing "0K"
-    // to stay order-of-magnitude correct (e.g. 436만 -> "436" + "0K" = 4,360K).
-    // KPI cards also carry a full-value title= tooltip as a backstop.
-    'abbr_eok' => '00M',
-    'abbr_man' => '0K',
-    'abbr_won' => '',
+    // Same as the Korean screen on purpose (Jin 2026-11-30): "5억 1,372만원". The old "00M"/"0K" suffixes
+    // rendered "500M 1,3720K", which nobody could read. KPI cards keep the full-value title= tooltip.
+    'abbr_eok' => '억',
+    'abbr_man' => '만원',
+    'abbr_won' => '원',
 
     // Inventory 4 categories + sales status filter (2026-08-09)
     'inv_cat_awaiting_payment' => 'Awaiting payment',
