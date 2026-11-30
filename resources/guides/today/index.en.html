@@ -1,5 +1,6 @@
 <!-- Today — captured with local fake accounts (2026-11-24; 01 and 04 = re-captured 2026-11-26 after [Got it] was added). Sales = Kim (sales, 김영업) (guide-demo@local.test), Team table = Operations Manager Jeong (team lead, 정팀장) (leader@board.test).
-     77오7001–7003 are fake cars put straight into the local DB to show the row types (7003 = an ERP send record made to fail on purpose). Amounts, buyers and reasons are examples. -->
+     77오7001–7003 are fake cars put straight into the local DB to show the row types (7003 = an ERP send record made to fail on purpose). Amounts, buyers and reasons are examples.
+     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data. -->
 
 <p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
     This is the first screen you see after signing in. Out of your cars, it lists one row each for only <strong>the ones that will not move until you act</strong>. Press the button on a row and <strong>the screen you normally use</strong> opens with that car's detail panel already open.
@@ -12,7 +13,7 @@
     <div class="gd-n">Step 1</div>
     <h3>“Today” comes up when you sign in — work from the top down</h3>
     <p>The number next to “Today” at the top of the sidebar is how many rows are left now. Rows are in order of urgency — <b>red</b> (stopped until you act) → <b>yellow</b> (your turn to get an answer and record it) → <b>blue</b> (can be sent to the next step).</p>
-    <img src="01.png" alt="Today — Not in the ERP, 0 attachments, Inspection is stuck, Buyer reply and Inspected rows with their open buttons" width="720">
+    <img src="en-01.png" alt="Today — 0 attachments (3 rows), Inspection is stuck and Inspected rows with their open buttons" width="720">
     <ul>
         <li><b>Not in the ERP</b> — you confirmed the purchase but sending to the ERP failed (including going over the stock cap), or 30 minutes have passed with no send record. Open it under “Auction / Purchase” and send again.</li>
         <li><b>Cannot confirm the purchase — 0 attachments</b> — the buyer accepted but there are no dealer photos or documents, so confirmation is blocked.</li>
@@ -29,7 +30,7 @@
     <div class="gd-n">Step 2</div>
     <h3>Press the button on a row and the usual screen opens on that car</h3>
     <p>For example, press [Open on forwarding] and the “Awaiting forward” screen opens with that car's detail panel already open. Handle it in that panel as usual. Press [← Today] at the top to go back.</p>
-    <img src="03.png" alt="Awaiting forward screen — button back to Today at the top, detail panel for 11가1005 open" width="720">
+    <img src="en-03.png" alt="Awaiting forward screen — button back to Today at the top, detail panel for 77O7001 open" width="720">
     <p>Once you handle it, the row disappears from “Today” (sometimes it turns into the next step's row). If you press a car that has already moved to another step, only that screen opens, without the detail panel.</p>
 </div>
 
@@ -52,7 +53,7 @@
     <div class="gd-n">Step 4</div>
     <h3>See who is stuck where in the Team table at the top</h3>
     <p>For Management and for Operations Manager and above, a <b>Team table</b> is added at the top of “Today” — the number of rows per column (Not in ERP · No attachments · Inspection stuck · Dispatch · Awaiting reply · Ready to send · Ready to confirm) for each salesperson. Click a number and the list below shows only that person's rows for that column. Click it again or press [Show all] to clear it. Rows a salesperson put aside with [Got it] are still counted in the Team table.</p>
-    <img src="02.png" alt="Team table — Not in ERP, No attachments, Inspection stuck, Dispatch, Awaiting reply, Ready to send and Ready to confirm columns per salesperson, and My rows" width="720">
+    <img src="en-02.png" alt="Team table — Not in ERP, No attachments, Inspection stuck, Dispatch, Awaiting reply, Ready to send and Ready to confirm columns per salesperson, and My rows" width="720">
     <p>“My rows” under the Team table are the rows for cars you registered yourself. Below that, “Not about a car — your turn” shows claims to handle and work journals waiting for your approval, if there are any.</p>
 </div>
 

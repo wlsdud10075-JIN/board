@@ -1,7 +1,8 @@
 <!-- Confirm the purchase — shot while really confirming the local guide car 11가1001 (Kim, sales) until the vehicle appeared in the local ERP (2026-11-13).
      The dealer documents are fake pictures of a bankbook copy, business registration and business card marked “업무 가이드 예시” (work guide example); the buyer is “GUIDE SAMPLE TRADING” in the local ERP.
      Amounts and rates are examples. The info search is what the real GPU PC read.
-     11-27 — FX rates box (pictures 11 and 12, T/T buying basis) and automatic filling of the rate fields (picture 13). The closing rate numbers are local example values. -->
+     11-27 — FX rates box (pictures 11 and 12, T/T buying basis) and automatic filling of the rate fields (picture 13). The closing rate numbers are local example values.
+     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data. -->
 
 <p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
     This is the step where you actually buy the car the buyer accepted. On “Auction / Purchase”, enter the amounts, buyer, dealer documents and payment info, then press [Confirm purchase · Send to ERP] and the car moves to ERP stock. If you could not fill everything in one go, press [Save only] to keep what you entered and continue later.
@@ -14,7 +15,7 @@
     <div class="gd-n">Step 1</div>
     <h3>On “Auction / Purchase”, press the car's row</h3>
     <p>Only cars the buyer accepted are listed here. Press “Pending execution · click” in the “Process” column and a panel opens on the right.</p>
-    <img src="01.png" alt="Auction / Purchase control panel — 11가1001, Pending execution">
+    <img src="en-01.png" alt="Auction / Purchase control panel — 11GA1006, Pending execution">
 </div>
 
 <div class="gd-step">
@@ -28,9 +29,9 @@
         <li>“Rate USD” and “Rate EUR” — when you open the panel, the current rate (T/T buying) is already there. If the rate agreed with the buyer is different, change it.</li>
     </ul>
     <p>“Freight (auto)” and “Sale price (auto)” are calculated for you (sale price = total sale price − freight). “Ideal total” below is for reference only.</p>
-    <img src="02.png" alt="Amounts section — car cost, selling fee, total sale price, freight, rates and the automatically calculated sale price" width="440">
+    <img src="en-02.png" alt="Amounts section — car cost, selling fee, total sale price, freight, rates and the automatically calculated sale price" width="400">
     <p><strong>The rate fields are filled automatically only when they are empty.</strong> If you see “Filled with the current rate (as of ○○, T/T buying)” under the fields, the value was filled automatically. You can change the numbers, and they are saved only when you press [Save only] or confirm the purchase.</p>
-    <img src="13.png" alt="Rate USD 1325 and Rate EUR 1455 are filled in, with the “Filled with the current rate” note below" width="408">
+    <img src="en-13.png" alt="Rate USD 1316 and Rate EUR 1437 are filled in, with the “Filled with the current rate” note below" width="408">
     <ul>
         <li>A car with a rate entered in even one field is not changed.</li>
         <li>A car that has already gone to the ERP is not changed automatically. To fix it, open the car on “Purchases (Invoice)” and enter it yourself under “Resend the amount”.</li>
@@ -40,9 +41,9 @@
         <li>“Live · T/T buying” — the current rate (USD, EUR) and the time it was received. Press ↻ to load it again.</li>
         <li>“Closing rates” — the “T/T buying” rate for the day shown in the date field. At first it is the most recent closing day.</li>
     </ul>
-    <img src="11.png" alt="FX rates box at the top of Auction / Purchase — Live T/T buying USD and EUR, Closing rates 2026-11-26 T/T buying" width="720">
+    <img src="en-11.png" alt="FX rates box at the top of Auction / Purchase — Live T/T buying USD and EUR, Closing rates 2026-11-25 T/T buying" width="720">
     <p>To see the closing rate of a past date, press the date field and pick the date. If you pick a weekend or public holiday, the value of the last business day before it is shown, and the real date appears next to it, like “close of 11/20”. Press [Latest] to go back to the most recent close.</p>
-    <img src="12.png" alt="FX rates box — closing date 2026-11-22 is picked, the close of 11/20 is shown, with the Latest button next to it" width="415">
+    <img src="en-12.png" alt="FX rates box — closing date 2026-11-22 is picked, the close of 11/20 is shown, with the Latest button next to it" width="415">
     <p>You cannot pick today or a future date. If “No closing rates for this date” appears, the ERP has no value for that day.</p>
 </div>
 
@@ -59,7 +60,7 @@
     <div class="gd-n">Step 4</div>
     <h3>If you must buy for a locked (🔒) buyer — [Request approval]</h3>
     <p>When you pick a 🔒 buyer, a red box shows the unpaid ratio and the “ERP approval request” section. Enter how many more cars you will register for this buyer and the reason (5 characters or more), then press [Request approval]. Amounts are not sent. An ERP manager sees it in the approval list and approves or rejects it (they may approve fewer cars).</p>
-    <img src="08.png" alt="Locked buyer — unpaid ratio, ERP approval request section (number of cars, reason, Request approval button)" width="440">
+    <img src="en-08.png" alt="Locked buyer — unpaid ratio, ERP approval request section (number of cars, reason, Request approval button)" width="440">
     <p>After you request, it changes to “Pending”. If you entered the wrong number of cars, press [Cancel request] and request again. When it is approved, the result arrives in the bell at the top, and when you press [Refresh] in the panel the box turns yellow and shows “Approved · N left · until (date)”. From then on you can confirm purchases for that buyer — the count goes down by one each time you confirm, and the buyer is locked again when 7 days have passed since the approval or the count is used up. If you need more, request again in the same section. If it is rejected, the reason is shown, and you can change the reason and request again.</p>
     <img src="09.png" alt="Approved buyer — Approved · 1 left · expiry date, section for requesting more" width="440">
 </div>
