@@ -1,0 +1,47 @@
+<!-- Sale payment check request — a real round trip captured with local guide car 11가1001 (Kim (sales) → local ERP vehicle 300, buyer GUIDE SAMPLE TRADING) (2026-11-14).
+     On the ERP side, [입금 확인] with the local ERP finance account. In the step 1 picture, the “Confirmed” chip from an earlier attempt was hidden in the picture only. Amounts and notes are examples. -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    When a buyer says they sent the money, this asks ERP finance to check whether it came in. Go to “Finance · Receivables · Shipping” → [Sales], pick the cars by buyer and send.
+    Unlike a payment request, <strong>you do not enter an amount</strong> — the ERP looks at the bank account and matches how much came in.
+</p>
+
+<h2 class="gd-sec">① Send a request</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>In [Sales], expand the buyer and tick the cars</h3>
+    <p>Sales is collapsed by buyer. Press the buyer name to expand it. Type the buyer name or vehicle number in the search boxes at the top to find it quickly. Tick every car this transfer covers, and in the note field below write something that helps finance find it in the bank account, such as the transfer date and amount (optional).</p>
+    <img src="01.png" alt="Sales — GUIDE SAMPLE TRADING expanded, 11가1001 ticked, note and the Confirm sale payment (1) button">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>Press [Confirm sale payment (N)] and a “Requested” chip appears</h3>
+    <p>The button shows the number of cars you picked. Press it and “Sent” appears at the top, and each picked car gets a yellow “Requested” chip. You send the cars of one buyer at a time — cars of another buyer are sent separately from that buyer's section.</p>
+    <img src="02.png" alt="Sent · 11가1001, Requested chip">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3 · ERP</div>
+    <h3>ERP finance checks the bank account and presses [입금 확인] (confirm payment)</h3>
+    <p>When that car is opened in the ERP “차량 관리” (Vehicle management), a purple “대금확인” (payment check) row is at the very top. If the money came in they press [입금 확인]; if not yet, they write a reason and press [거절] (reject).</p>
+    <img src="03.png" alt="ERP vehicle panel — payment check request, confirm payment and reject buttons" width="440">
+</div>
+
+<h2 class="gd-sec">② Get the result</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4</div>
+    <h3>Confirmed shows a green “Confirmed”; rejected shows a red “Rejected ⓘ”</h3>
+    <p>The result comes to the chip on that car's row and to the bell (🔔) at the top right. If it was rejected, press the ⓘ or open the bell to see the reason (it looks the same as step 7 of the “Payment requests” guide). When things are sorted out, just send it again.</p>
+    <img src="04.png" alt="11가1001 Confirmed">
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>A sale payment check only tells the ERP “please check whether the money came in”. Recording the payment itself is done by ERP finance.</li>
+        <li>While a request is open on the same car, sending again does not create a new one (it is skipped as “already requested”).</li>
+        <li>When “Hide completed deals” above Sales is on, finished cars are not shown. Untick it to find a finished car.</li>    </ul>
+</div>

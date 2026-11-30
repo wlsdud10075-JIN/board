@@ -1,0 +1,67 @@
+<!-- Today — captured with local fake accounts (2026-11-24; 01 and 04 = re-captured 2026-11-26 after [Got it] was added). Sales = Kim (sales, 김영업) (guide-demo@local.test), Team table = Operations Manager Jeong (team lead, 정팀장) (leader@board.test).
+     77오7001–7003 are fake cars put straight into the local DB to show the row types (7003 = an ERP send record made to fail on purpose). Amounts, buyers and reasons are examples. -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    This is the first screen you see after signing in. Out of your cars, it lists one row each for only <strong>the ones that will not move until you act</strong>. Press the button on a row and <strong>the screen you normally use</strong> opens with that car's detail panel already open.
+    No screen or button has changed. It only saves you the trouble of looking for things.
+</p>
+
+<h2 class="gd-sec">① Sales — My rows</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>“Today” comes up when you sign in — work from the top down</h3>
+    <p>The number next to “Today” at the top of the sidebar is how many rows are left now. Rows are in order of urgency — <b>red</b> (stopped until you act) → <b>yellow</b> (your turn to get an answer and record it) → <b>blue</b> (can be sent to the next step).</p>
+    <img src="01.png" alt="Today — Not in the ERP, 0 attachments, Inspection is stuck, Buyer reply and Inspected rows with their open buttons" width="720">
+    <ul>
+        <li><b>Not in the ERP</b> — you confirmed the purchase but sending to the ERP failed (including going over the stock cap), or 30 minutes have passed with no send record. Open it under “Auction / Purchase” and send again.</li>
+        <li><b>Cannot confirm the purchase — 0 attachments</b> — the buyer accepted but there are no dealer photos or documents, so confirmation is blocked.</li>
+        <li><b>Ready to confirm the purchase</b> — attachments are there and only confirmation is left.</li>
+        <li><b>Inspection is stuck</b> — the inspector pressed Skip (with a reason), or the region is empty so nobody can be assigned. Request re-inspection or enter the region in the Purchases detail panel.</li>
+        <li><b>Buyer reply to handle</b> — a car you sent to the buyer. When you have the answer, accept or reject under “Buyer Replies”.</li>
+        <li><b>Inspected — ready to send to the buyer</b> — a car whose inspection photos and videos have come in.</li>
+        <li><b>Dispatch was rejected / Dispatched — time to request the purchase balance</b> — transport results from the last 14 days. The “Transport” tab of the Purchases detail panel opens.</li>
+    </ul>
+    <p>You can filter with the chips at the top, “Blocked” and “Ready for next step”. The grey text under a row is when the car entered that step and how many days it has been.</p>
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>Press the button on a row and the usual screen opens on that car</h3>
+    <p>For example, press [Open on forwarding] and the “Awaiting forward” screen opens with that car's detail panel already open. Handle it in that panel as usual. Press [← Today] at the top to go back.</p>
+    <img src="03.png" alt="Awaiting forward screen — button back to Today at the top, detail panel for 11가1005 open" width="720">
+    <p>Once you handle it, the row disappears from “Today” (sometimes it turns into the next step's row). If you press a car that has already moved to another step, only that screen opens, without the detail panel.</p>
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3</div>
+    <h3>Put aside rows you cannot do right now with [Got it]</h3>
+    <p>For <b>a row you cannot act on now</b>, such as one waiting for dealer documents, press [Got it] on the right of the row. The row leaves your list and the sidebar number, and moves down to <b>“Acknowledged N”</b> under the list.</p>
+    <img src="04.png" alt="Today — a Got it button on every row, Acknowledged 2 opened below showing the Show again button" width="720">
+    <ul>
+        <li><b>If something new happens on that car, it comes back up with the new details</b> — when the step changes, a new ERP send result arrives, a new dispatch result arrives, or attachments are added.</li>
+        <li>If nothing happens, it stays down. For a row that only ends when you act, such as “Ready to send”, open “Acknowledged” now and then so you do not forget it.</li>
+        <li>If you pressed by mistake, open “Acknowledged” and press [Show again]. Blocked rows (red) are shown in red there too.</li>
+        <li>[Got it] puts the row aside <b>on your screen only</b>. It stays in the numbers of the manager's Team table.</li>
+    </ul>
+</div>
+
+<h2 class="gd-sec">② Management · Operations Manager — Team table</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4</div>
+    <h3>See who is stuck where in the Team table at the top</h3>
+    <p>For Management and for Operations Manager and above, a <b>Team table</b> is added at the top of “Today” — the number of rows per column (Not in ERP · No attachments · Inspection stuck · Dispatch · Awaiting reply · Ready to send · Ready to confirm) for each salesperson. Click a number and the list below shows only that person's rows for that column. Click it again or press [Show all] to clear it. Rows a salesperson put aside with [Got it] are still counted in the Team table.</p>
+    <img src="02.png" alt="Team table — Not in ERP, No attachments, Inspection stuck, Dispatch, Awaiting reply, Ready to send and Ready to confirm columns per salesperson, and My rows" width="720">
+    <p>“My rows” under the Team table are the rows for cars you registered yourself. Below that, “Not about a car — your turn” shows claims to handle and work journals waiting for your approval, if there are any.</p>
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>You see the same cars as usual — Sales sees their own cars, Management sees their own plus the cars of salespeople who shared their portal, and Operations Manager and above see all.</li>
+        <li>ERP purchase lock approval results and payment request confirmations / rejections are not on this screen. See them in the bell (🔔) at the top.</li>
+        <li>For the Inspection and Auction roles, the first screen is the same as before.</li>
+        <li>The sidebar number is counted again every 30 seconds. A row you just handled or pressed [Got it] on may stay in the number for a moment.</li>
+    </ul>
+</div>

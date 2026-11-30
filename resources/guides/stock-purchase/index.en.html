@@ -1,0 +1,49 @@
+<!-- Stock purchase (no buyer yet) — captured while confirming local fake car 11가1002 (Kim (sales), registered as a self-inspected purchase) with no buyer and sending it to the local ERP (2026-11-13).
+     Step 4 (assign buyer, 2026-11-24) = the same car's panel on the purchases screen. The request and approval lines in 05.png were covered with fake values (the local test records had real names). -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    This is for when the car price is good and you buy the car first, before a buyer is decided. In the purchase confirmation panel of “Auction / Purchase”, tick “Stock purchase (no buyer yet)” and confirm, and the car goes to ERP stock with no buyer and no sale amount. When the buyer is decided, set the buyer and sale amount in the “Purchases (Invoice)” panel and send them to the ERP. Note that one salesperson's general stock (cars bought with no buyer yet) can total up to KRW 200 million.
+</p>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>Tick “Stock purchase (no buyer yet)” in the purchase confirmation panel</h3>
+    <p>It is the yellow box right under “Buyer / Consignee”. When you tick it, the buyer selection and the sale-side amount fields (total sale price, freight, rates) disappear and only “Purchase price” remains at the top. Enter the car cost, selling fee, dealer documents and payment info as usual. As usual, you cannot confirm with no attachments.</p>
+    <img src="01.png" alt="Stock purchase ticked — amount fields with only Purchase price left, and the stock purchase note" width="440">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>Check the “General stock cap”</h3>
+    <p>When you tick it, a “General stock cap” box appears right below — the salesperson's current general stock total (number of cars) and the cap of KRW 200 million. If the current total plus this car's purchase price (car cost − selling fee) goes over KRW 200 million, the box turns red and purchase confirmation is blocked (exactly KRW 200 million is still allowed). Cars whose purchase amount has not been paid yet are not counted in the total. If you are blocked, assign a buyer and confirm it as a normal purchase, or wait until general stock in the ERP is sold or gets a buyer and the total goes down, then press [Refresh] and try again.</p>
+    <img src="04.png" alt="Stock purchase ticked — General stock cap: KRW 227 million (4 cars) / cap KRW 200 million, over the cap by KRW 27 million" width="440">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3</div>
+    <h3>Press [Confirm purchase · Send to ERP] and the car goes into “Awaiting payment” in the ERP</h3>
+    <p>“Purchase confirmed processed.” and “synced to car-erp” appear. In the ERP the car is shown in “Awaiting payment” until the purchase amount is paid, and in “General stock” after it is paid (cars in “Awaiting payment” do not appear in the “전체” (All) tab of ERP stock).</p>
+    <img src="02.png" alt="11가1002 — Purchase confirmed processed">
+    <img src="03.png" alt="synced to car-erp" width="310">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4</div>
+    <h3>When the buyer is decided, send the buyer and sale amount from the “Purchases (Invoice)” panel</h3>
+    <p>In “Purchases (Invoice)”, press the car to open its panel and “Assign buyer and send to ERP” is in the “Basic” tab. Pick the buyer (and the consignee if needed), and enter the amounts in the same fields as in “Auction / Purchase” — total sale, currency, Freight USD, Rate USD/EUR. The sale price and freight are calculated automatically. Press [Assign buyer and send to ERP] and confirm, and a green notice appears at the top right and the panel closes.</p>
+    <img src="06.png" alt="Assign buyer and send to ERP — buyer 데모 내수바이어, total sale 9,500 EUR, freight 1,400, sale price 8,100" width="440">
+    <p>In the ERP the car moves from “General stock” to “Pre-shipment stock”, and the sale date is set to the day you sent it. It also leaves the salesperson's general stock total (the KRW 200 million cap). A car whose purchase amount has not been paid yet stays in “Awaiting payment” even with a buyer, and goes straight to “Pre-shipment stock” once it is paid.</p>
+    <p><b>If you pick a purchase-locked buyer (🔒)</b>, a red box appears together with the approval request fields. It works the same as in “Auction / Purchase” — enter the number of cars and the reason and press [Request approval], and it goes to the ERP approval queue. Once approved, when you press [Refresh] it changes to a yellow box, “Purchase-locked buyer — uses 1 of N approved units left.”, and you can send. Inside the box you see your request reason together with the approval or rejection reason written in the ERP.</p>
+    <img src="05.png" alt="🔒 AUTO SCOUT picked — This buyer is purchase-locked with no approved units left, request and approval history and the approval request fields" width="440">
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>After you send the buyer, the car switches to “💰 Resend the amount” like a normal car. To change the buyer, do it on the ERP vehicle screen (the purchase lock applies there too).</li>
+        <li>If you send to a car that already has a buyer in the ERP (attached in the ERP first), it is not accepted, with “ERP already has a buyer”.</li>
+        <li>When you upload photos or documents, the detail search runs right away and confirmation is blocked for a moment (“Reading details from the attached photos”). Press again after about 20 seconds.</li>
+        <li>If the car already has a buyer, do not tick the box; pick the buyer instead (the “Confirm the purchase” guide).</li>
+        <li>If the ERP refuses the car after you confirm because the cap is exceeded (another car got in first in the meantime), a red “ERP refused · stock cap” appears on that car in the “Auction / Purchase” list. That car is not in the ERP — after ERP general stock goes down, press [Save payment info] in that car's panel to send it again.</li>
+    </ul>
+</div>

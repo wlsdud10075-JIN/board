@@ -1,0 +1,129 @@
+<!-- On-site inspection (ssancar.com) — source = screens the ssancar.com session captured locally with a fake inspector, fake plates and fake addresses (2026-11-13) +
+     the registration screen Jin captured in the real inspection app. Baseline = ssancar 2026-11-13 dev (inspection files are the same as production). Screen labels are exactly as on the ssancar screens.
+     Readers = everyone (new inspectors, new sales staff — Jin). Times and car counts are settings, so they are not written as fixed numbers. -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    A car registered on board as a planned purchase goes onto the ssancar.com inspection list. In the morning the person in charge of inspection (the team lead) puts inspectors on each region and sets the visiting order. Each inspector then follows that order in the inspection app screen “오늘 내 할 차” (my cars today) and uploads photos and videos.
+    Once everything is uploaded, the car on board moves to “Awaiting forward” by itself. Even if you are not an inspector, it helps to know this flow so you can tell where your car is right now.
+</p>
+
+<h2 class="gd-sec">① Morning — the team lead assigns inspectors</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1 · Team lead</div>
+    <h3>On “SSANCAR 검차 운영” (SSANCAR inspection operations), put inspectors on each region in the [배정] (Assign) tab</h3>
+    <p>Press [+ 검차원] (+ Inspector) on the region row to add a person. A person marked “상시” (standing) always covers that region and is added automatically. A region with nobody in charge shows as a red row, “담당 없음” (nobody assigned). When everyone is in, press [배정 끝 · 경로 짜기 →] (assignment done · build routes) at the top right.</p>
+    <p>An urgent inspection request sent by board sales appears as a red card under “결정할 것” (to decide). Press [승인 · 오늘 삽입] (approve · add today) and the car goes to the end of today's list for that region's inspector. Press [기각] (reject) and the scheduled date stays as it is. Sales is told the result right away.</p>
+    <img src="01.png" alt="Assign tab — cars not yet assigned, urgent request card, inspectors by region" width="900">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2 · Team lead</div>
+    <h3>In the [경로·확정] (Routes · confirm) tab, set the order and press [전원 경로 확정 · 알림] (confirm all routes · notify)</h3>
+    <p>Press [전원 경로 계산] (calculate all routes) and each inspector gets a visiting order with expected arrival times. Drag the handle on the right of a row to change the order, or use [옮기기] (move) to hand the car to another inspector. Press [전원 경로 확정 · 알림] and each inspector gets an Alimtalk with the order. If nobody presses it, the routes are confirmed by themselves at the set time in the morning.</p>
+    <p>Cars with no known location collect under “경로 밖” (off route) below. Use “매매단지 고르기” (choose a dealer yard) or enter an address and the car joins the route.</p>
+    <img src="02.png" alt="Routes · confirm tab — visiting order and expected arrival time for each inspector" width="900">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3 · Alimtalk</div>
+    <h3>The inspector gets the “검차 배정 안내” (inspection assignment notice) message</h3>
+    <div class="gd-bubble">[사내 업무용] 검차 배정 안내 경기 수원시
+
+담당자님, 검차 일정이 배정되어 안내드립니다.
+
+■ 검차일: 11/13
+■ 지역: 경기 수원시
+■ 검차 대상: 4대
+출발 09:00 · 순서대로 진행(순서는 관리자만 바꿉니다)
+1. 11가1003 · 매탄동 09:13
+2. 11가1004 · 영통동 10:13
+3. 11가1001 · 권선동 11:19
+4. 11가1002 · 세류동 12:08
+■ 함께 배정: 없음
+
+검차 화면 「오늘 내 할 차」에서 확인 후 검차를 진행해 주세요.
+사내 업무 시스템에서 검차 담당자에게만 발송되는 내부 운영 알림입니다.<small>Plates, neighbourhoods and times are examples</small></div>
+</div>
+
+<h2 class="gd-sec">② Inspector — visit in order and upload</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4 · Inspector</div>
+    <h3>Open “오늘 내 할 차” in the inspection app</h3>
+    <p>Before the route is confirmed, there is a yellow notice and every button is grey and reads “경로 확정 뒤 열립니다” (opens after the route is confirmed). Once confirmed, the first car appears in the black card “다음 목적지” (next destination) at the top and [검차 시작] (start inspection) opens. Press “길찾기 ›” (directions) next to the address to open map directions.</p>
+    <p>What sales wrote shows in a yellow box, “추가 검사 요청: …” (extra inspection request). [검차 시작] opens for the next car only, and the inspector cannot change the order.</p>
+    <img src="03.png" alt="Before the route is confirmed — opens after the route is confirmed" width="300">
+    <img src="04.png" alt="After the route is confirmed — next destination card and the start inspection button" width="300">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 5 · Inspector</div>
+    <h3>Press [검차 시작] and upload photos and videos</h3>
+    <p>Press [검차 시작] and the inspection registration screen opens with the plate number already filled in (at this moment the board sales screen shows “Inspecting”). Choose the car details, then upload with the two buttons below.</p>
+    <ul>
+        <li>[📷 사진 추가 (앱 업로드)] (add photos · app upload) — pick several at once. The app shrinks them and uploads in the background.</li>
+        <li>[📹 동영상 추가 (앱 압축·업로드)] (add video · app compress and upload) — the app compresses it and uploads in the background. It keeps uploading even with the screen off.</li>
+    </ul>
+    <img src="05.png" alt="Inspection app registration screen — plate number, sale link, sale price and the add photos and add video buttons" width="300">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 6 · Inspector</div>
+    <h3>Fill in “중요 내용 적기” (key points) and press [등록하기] (register) — that is the end</h3>
+    <p>Choose Normal / Bad for items such as engine, transmission, oil leak and paint, and write anything else to look at in “특이사항 · 자유 메모” (remarks · free memo). The moment you press [등록하기] at the bottom, the inspection is complete (there is no separate finish button). Back on “오늘 내 할 차”, that car turns faint and reads “완료” (done), and the next car opens.</p>
+    <img src="06.png" alt="Key points — Normal/Bad for each item" width="300">
+    <img src="07.png" alt="Register button" width="300">
+</div>
+
+<h2 class="gd-sec">③ When the inspection cannot be done</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 7 · Inspector</div>
+    <h3>“Hold” if you cannot do it for now, “Skip” to pass it altogether</h3>
+    <ul>
+        <li>“Hold(지금 못 함 · 오늘 경로 맨 뒤로)” (cannot do it now · to the end of today's route) — choose one of owner away, possible a little later, car moved, or other, then press [보류] (hold). The car goes to the end of your route and the next car opens. Sales is not told.</li>
+        <li>“Skip(검차 안 하고 넘기기 · board 영업에게 알림)” (pass without inspecting · board sales is told) — choose one of poor vehicle condition, car not there / unreachable, sales request, or other, add a memo and photo, then press [패스 확정] (confirm skip). The board sales screen shows it in red as “Inspection skipped · reason”.</li>
+    </ul>
+    <p>If you pressed by mistake, undo it with “되돌리기(다시 대기)” (undo · back to waiting) for Skip, “Hold 풀기(다시 대기)” (release hold · back to waiting) for Hold, or “시작 취소” (cancel start) for a started car.</p>
+    <img src="08.png" alt="The 4 Hold reasons and the 4 Skip reasons opened (the picture is the screen before the rename — 패스 = Skip, 보류 = Hold)" width="300">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 8 · Team lead</div>
+    <h3>Skips and support are decided on the “결정할 것” cards</h3>
+    <p>When an inspector skips a car, a card appears on the team lead's screen. Send it back with [다시 검차] (inspect again), or pass the decision to sales with [그대로(영업에게)] (leave as is · to sales). When an inspector has finished their whole route, a green “지원 제안” (support suggestion) card appears. Choose cars another inspector still has left and hand them over with [승인 · 고른 차 넘기기] (approve · hand over chosen cars). The inspector who receives them gets an Alimtalk.</p>
+    <img src="09.png" alt="Support suggestion card and Skip card (the picture is the screen before the rename)" width="900">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 9 · Alimtalk</div>
+    <h3>When a whole region is finished, the team lead gets “검차 지역 완료” (inspection region complete)</h3>
+    <div class="gd-bubble">[사내 업무용] 검차 지역 완료 경기 안양시
+
+담당자님, 배정된 지역의 검차가 모두 처리되어 안내드립니다.
+
+■ 검차일: 11/13
+■ 지역: 경기 안양시
+■ 처리: 검차 3대 · 패스 0대
+■ 담당 검차원: 검차원B
+
+[다른 지역 남은 검차]
+· 경기 수원시 4대
+· 경기 화성시 2대
+
+지원이 필요한 지역이 있으면 관리자 화면에서 배정을 추가해 주세요.
+사내 업무 시스템에서 검차 업무관리자에게만 발송되는 내부 운영 알림입니다.<small>Regions, car counts and names are examples</small></div>
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>Inspections run on weekdays only. Cars that come in after the morning cutoff and cars that were not finished move to the next business day's list (shown as “이월 N일” — carried over N days).</li>
+        <li>Even if a dealer yard was chosen, the inspector sees the address and “길찾기 ›”, not the yard name.</li>
+        <li>“추가 검사 요청” shows only on “오늘 내 할 차”, not on the inspection registration screen. Read it before you set off.</li>
+        <li>An urgent request from sales does not appear on the inspector's screen until it is approved. The team lead gets no Alimtalk saying a request has arrived, so check the “결정할 것” cards often.</li>
+        <li>If the inspector's mobile number is not registered, the assignment Alimtalk is not sent (the team lead's screen shows “휴대폰 없음” — no mobile).</li>
+        <li>The inspection status that sales sees is in the “While waiting for inspection” guide.</li>
+    </ul>
+</div>

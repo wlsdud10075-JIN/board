@@ -1,0 +1,150 @@
+<!-- Claims — one full round from filing to the ERP, captured with the local guide car 11가1001 (sold by 김영업, buyer GUIDE SAMPLE TRADING) (2026-11-14).
+     Handler = the admin (local), approvers = the local approval-title accounts (임부장, 오상무, 홍대표). The three buyer evidence pictures are fake pictures marked “업무 가이드 예시” (work guide example).
+     The approval link was made and opened directly on the local machine instead of by Alimtalk (the approvers have no phone number). Amounts and reasons are examples.
+     Step 9 (send as a bundle, 2026-11-24) = on the same local machine, two fake claims (90데0001, 90데0002) of the buyer “B2B데모 파트너 LLC” were bundled and sent to the local ERP.
+     11-27 — Proforma Invoice and Buyer overview (pictures 17 and 18 = the local dummy claim 99데9999; the numbers are examples). -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    When a buyer says there is a problem with a car they received, Sales <strong>files</strong> it in board → the claim handler writes the <strong>report</strong> → the 부장 (general manager), 상무 (executive director) and 대표 (CEO) give their <strong>approval</strong> → and the approved amount is recorded on the buyer's “Claims” tab in the <strong>ERP</strong>.
+    Approvers do not sign in to board. They approve on their phone from an Alimtalk link.
+</p>
+
+<h2 class="gd-sec">① Sales — filing</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>In the portal [Sales] tab, press [📋 New claim] for that car</h3>
+    <p>Go to “My Finance (Portal)” → [Sales], then open the buyer or search by plate number. [📋 New claim] is at the end of the car's row. A car that already has a claim shows a status chip instead of the button.</p>
+    <img src="01.png" alt="Sales — the New claim button at the end of the 11가1001 row">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>Write down what the buyer sent, as it is, and press [Submit]</h3>
+    <ul>
+        <li>“Vehicle arrival date” — the day the buyer received the car. The ERP expected arrival date is filled in for you, so change it to the real date.</li>
+        <li>“Mileage at claim” — the number on the buyer's odometer photo. It is compared with the km at inspection.</li>
+        <li>“BUYER NAME” — the name of the contact person on the buyer's side (optional).</li>
+        <li>“Claim details” — the problem the buyer reported (part, symptom, request), as it is.</li>
+        <li>Photos — “Odometer photo”, “Damage photos / videos” and “INVOICE (workshop)” are required. “Other” only if you have it.</li>
+        <li>“Proforma Invoice” — if you leave it empty, the one for that car is fetched from the ERP and attached automatically when you press [Submit]. Upload it yourself only when you want to attach the file that was actually sent to the buyer.</li>
+    </ul>
+    <p>When you press [Submit], the designated claim handler is notified. After that, the handler talks with the buyer and gets the approval.</p>
+    <img src="02.png" alt="New claim window — arrival date, mileage, details and the three kinds of photos" width="480">
+</div>
+
+<h2 class="gd-sec">② Claim handler — report and approval request</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3</div>
+    <h3>Open the claim from “Claims” in the left menu</h3>
+    <p>The list is split into the Open, Awaiting CEO, Decided and Closed tabs. On the right of each row you see the status and “Arrived D+N”. When more than 14 days have passed since arrival, a red “Over 14 days” is added (in that case you must fill in “Reason to process after the window” before you can request approval).</p>
+    <img src="03.png" alt="Claims list — 11가1001 Received, 13라2053 Reviewing and Over 14 days">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4</div>
+    <h3>Look at our inspection material and the buyer evidence side by side and write the report</h3>
+    <p>On the left are our inspection photos (board + ssancar.com). On the right is the buyer evidence that Sales uploaded. The report fields below follow the order of the CLAIM REPORT form. The buyer's credit, number of claims and purchase record are filled in automatically from the ERP.</p>
+    <ul>
+        <li>“INSPECTION REPORT RESULT” — your findings from comparing the condition at inspection with the buyer evidence.</li>
+        <li>Three amount fields — “CLAIM AMOUNT” (claimed by the buyer) · “REFUNDABLE” (proposed by Sales) · “CS PROPOSED AMOUNT” (proposed by CS after checking the facts).</li>
+        <li>“RESULT (proposal)”, “REASON” and “COMPENSATION TYPE” (REFUND = paid in money / CREDIT = credited to the next deal).</li>
+    </ul>
+    <p>When you are done, press [Save] at the very bottom. Material the buyer sends later is added under “Buyer evidence”.</p>
+    <img src="04.png" alt="Claim window — our inspection photos and the buyer evidence (odometer, damage, INVOICE)" width="720">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">What you can see without opening the ERP</div>
+    <h3>See the sale and the buyer's standing with “Proforma Invoice” and “Buyer overview”</h3>
+    <p>The “Proforma Invoice” row under the buyer evidence has that car's Proforma Invoice attached as an Excel file. Click it to download. If nothing is attached, or you want a fresh copy, press [Fetch from ERP] (one more file is attached and the earlier one stays).</p>
+    <img src="18.png" alt="Proforma Invoice row — the Fetch from ERP button and the attached Excel file" width="335">
+    <p>The blue box below it, “Buyer overview”, is <strong>based on every car sold to this buyer</strong> (including cars sold by other salespeople).</p>
+    <ul>
+        <li>“Total bought”, “Last 12 months”, “Paid ratio” and “Unpaid cars”.</li>
+        <li>Table by currency — number of cars, sales amount, unpaid amount and paid ratio. It stays in the sale currency.</li>
+        <li>“First deal”, “ERP credit” and “N cars without FX rate” (cars whose unpaid amount cannot be judged because the ERP has no exchange rate).</li>
+        <li>“This car” — whether the car the claim is about is fully paid, or how much is unpaid.</li>
+    </ul>
+    <img src="17.png" alt="Buyer overview — Total bought 15 cars, Last 12 months 6 cars, Paid ratio 88.7%, Unpaid cars 3, the table by currency, This car unpaid USD 4,625 paid 75%" width="680">
+    <p>The numbers are the values at the time the claim was filed. Press [↻ Reload from ERP] at the top and “Loading…” is followed by “✓ Reloaded”, and the numbers change to the current values. If you see “Unpaid and paid ratio are not available yet”, the values for that buyer did not come from the ERP, so press it again.</p>
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 5</div>
+    <h3>In [Request approval], choose the approval line and press [Send request]</h3>
+    <p>The order is 부장 (general manager) → 상무 (executive director) → 대표 (CEO). Choose a person in each box. A title you leave empty is skipped. <strong>The last person you choose is the final approver.</strong> The first approver gets an Alimtalk and a phone alert. A person marked “⚠” has no phone number, so no Alimtalk is sent (the number must be entered in User Management).</p>
+    <img src="05.png" alt="Approval line · request #1 — 부장 임부장 → 상무 오상무 → 대표 홍대표" width="420">
+</div>
+
+<h2 class="gd-sec">③ Approver — approving on the phone</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 6</div>
+    <h3>Open the Alimtalk link to see the whole report</h3>
+    <p>The top shows the approval order and whose turn it is now (⏳). The inspection photos, buyer evidence and CLAIM REPORT follow below. No sign-in is needed, and the link stays open for 5 days.</p>
+    <img src="09.png" alt="Top of the claim approval page — 부장 임부장 → 상무 오상무 → 대표 홍대표" width="390">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 7</div>
+    <h3>[Approve] or [Reject] — the last approver enters the confirmed amount</h3>
+    <p>When you approve, it passes to the next approver. The last approver's page has a “FINAL AMOUNT — final confirmed amount” field. Look at the three proposed amounts and settle on one. <strong>Only this one amount goes to the ERP.</strong> A rejection must have a reason. It ends right there, and the handler and Sales are notified. A decision can be made only once.</p>
+    <img src="06.png" alt="Final confirmed amount 250, with the Approve and Reject buttons" width="390">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">When the approver approved only by reply</div>
+    <h3>The claim handler uses [Self-approve] — attach a screenshot of the reply to approve it</h3>
+    <p>Use this when the approver did not press [Approve] in the link and only answered, by KakaoTalk or similar, “Please handle it this way”. A claim in approval has an orange [Self-approve] on the right of its row in the list (before the status chip) and in the box at the very top when you open it.</p>
+    <img src="10.png" alt="Claims list — the Self-approve button on the right of the 11가1001 row, which is in approval" width="720">
+    <ul>
+        <li>Paste one screenshot of the reply into the window (Ctrl+V) or upload it with [Pick a file]. Without a picture it is not processed.</li>
+        <li>“FINAL AMOUNT” — the confirmed amount the approver gave in the reply. This amount goes to the ERP. If the number already filled in is different, correct it.</li>
+        <li>“Memo” — who you got it from and how (optional).</li>
+    </ul>
+    <img src="11.png" alt="Self-approve window — reply screenshot, FINAL AMOUNT USD 250, memo" width="440">
+    <p>When you press [Self-approve], the claim gets its <strong>final approval right away</strong>, whatever approval steps remain, and the handler and Sales are notified of the result. When you open the claim, the “Self-approved” mark and the attached screenshot stay at the very top (they do not appear in the report or on the approver's link page). After that, continue as in Step 8 below.</p>
+    <img src="12.png" alt="Processed as self-approved — the Self-approved mark and the reply screenshot, FINAL AMOUNT USD 250" width="640">
+</div>
+
+<h2 class="gd-sec">④ Claim handler — sending to the ERP</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 8</div>
+    <h3>After the final approval, press [Send to ERP] → confirm the buyer</h3>
+    <p>The top of the claim shows “Final Approved” and the confirmed amount, and [Send to ERP] appears. When you press it, the buyer who will receive it (taken from the ERP sale record at filing) and the amount are shown once more. If the buyer is right, press [Send for this buyer]. If not, do not send. First fix that car's buyer in the ERP, then press [Reload from ERP].</p>
+    <img src="07.png" alt="Send to ERP — buyer GUIDE SAMPLE TRADING, FINAL AMOUNT USD 250, REFUND" width="440">
+    <img src="08.png" alt="Mirrored to the ERP buyer Claims tab — In ERP #1" width="720">
+    <p>Once it is sent to the ERP, the claim is <strong>closed right away</strong> (it moves to the “Closed” tab). You do not press [Close] separately.</p>
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 9</div>
+    <h3>If one buyer has several claims, tick them and press [Send as a bundle to the ERP]</h3>
+    <p>In the list, claims with a final approval have a checkbox in front. When you tick two or more claims of the same buyer, an “N selected · buyer · total” line appears above. If you click a claim of another buyer, it is not ticked and a yellow notice appears.</p>
+    <img src="13.png" alt="Claims list — 90데0001 and 90데0002 ticked, 2 selected · B2B데모 파트너 LLC · total EUR 750.00, Send as a bundle to the ERP" width="720">
+    <p>When you press [Send as a bundle to the ERP], the buyer who will receive it, <b>the confirmed amount for each car</b> and the total are shown. If they are right, press [Send N as a bundle].</p>
+    <img src="14.png" alt="Send as a bundle to the ERP window — buyer B2B데모 파트너 LLC, 90데0001 EUR 300, 90데0002 EUR 450, total EUR 750" width="440">
+    <ul>
+        <li>On the buyer's “Claims” tab in the ERP it goes in as one bundle row (the total). When it is expanded, the amount for each car is shown as it is.</li>
+        <li>If the ERP refuses even one of them, <b>none of them go in</b> (nothing changes in board either, and a red reason appears).</li>
+        <li>A claim already sent to the ERP on its own can also be put in a bundle — the window shows it as “Already sent — linked to the bundle”.</li>
+        <li>Claims can be bundled when the buyer is the same, even if the salesperson is different. Claims in different currencies cannot be bundled.</li>
+    </ul>
+    <p>Once sent, all those claims are closed, and a “Bundle …” mark is added in the list and at the top of each claim.</p>
+    <img src="15.png" alt="Closed tab — claims with the bundle mark" width="720">
+    <img src="16.png" alt="Top of a claim — Closed, FINAL AMOUNT EUR 300, In ERP, the bundle mark" width="560">
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>A claim is closed the moment it is sent to the ERP. This cannot be undone. <b>A claim sent to the ERP cannot be sent for approval again</b> (the amount sent to the ERP is the confirmed amount).</li>
+        <li>If the agreed amount becomes different from the approved amount, correct the fields <b>before sending to the ERP</b> and press [Request approval again] — the approval starts again from the first step.</li>
+        <li>A rejected claim can also be corrected and sent for approval again.</li>
+        <li>[Self-approve] is shown only while the claim is in approval. Who processed it and when, and the screenshot file, are kept on record.</li>
+        <li>The system admin chooses the claim handlers in “Feature Settings”. The approval titles (부장, 상무, 대표) are set in “User Management”.</li>
+    </ul>
+</div>

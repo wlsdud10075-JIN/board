@@ -1,0 +1,60 @@
+<!-- Reading my settlement — captured with fake settlement data of the local ERP salesperson mapped to the local guide account (Kim (sales)) (2026-11-14).
+     Monthly batches, held and extra payouts are local-only fake responses (.env BOARD_PORTAL_FAKE_PAYOUT_BATCHES). Vehicles, amounts and reasons are all examples. Read only. -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    Your settlement (the money you get per car) is in the lower part of the [Summary] tab of “My Finance (Portal)”. The top part is <strong>what you have not received yet</strong> (in-progress settlements) and the bottom part is <strong>what you have received</strong> (monthly performance).
+    The numbers are exactly as on the ERP settlement screen. If something looks wrong, ask the ERP settlement staff.
+</p>
+
+<h2 class="gd-sec">① Not received yet — in-progress settlements</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>“In-progress settlements (estimated)” is split by status</h3>
+    <ul>
+        <li>“Confirmed · awaiting payout” — cars whose amount is set and that are waiting for the next monthly payout.</li>
+        <li>“Awaiting confirmation” and “Calculating” — not confirmed yet, so <strong>the amount can still change</strong> (costs and exchange rates are still coming in).</li>
+    </ul>
+    <p>Each car shows its “Margin rate” and “Payout” (the money you will get), and the number at the top right of each box is the total for that status. Amounts in different statuses are not added together.</p>
+    <img src="01.png" alt="In-progress settlements — Confirmed · awaiting payout 7, Awaiting confirmation 2">
+</div>
+
+<h2 class="gd-sec">② Received — monthly performance</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>Press a month row to expand what you received that month</h3>
+    <p>“Settlement received (KRW)” is the money you actually received that month. Press a month that has ▶ and each payout batch (“YYYY-MM batch”) shows its vehicles, margin rate and payout, the adjustment rows (with the reason) and the “Batch payout”; “Received this month” at the very bottom is the total for the month. Payouts that are not in a batch are shown together in the same place.</p>
+    <img src="02.png" alt="Monthly performance, 2026-11 expanded — 2026-10 batch, adjustment for the 2026-09 held payout, Received this month">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3</div>
+    <h3>“➕” next to the amount is an extra payout and “⏸” is a held payout</h3>
+    <p>Press it and each line expands with the amount, status, reason and processed date (press again to collapse).</p>
+    <ul>
+        <li>“➕ Extra payout” — money you get on top of the settlement (for example a special payment from the CEO). “Queued for next settlement” means it has not come in yet.</li>
+        <li>“⏸ Held payout” — the part of your money that is held for now. When it is released it comes in with the next settlement (the “지급보류분” (held payout) adjustment row in step 2 above).</li>
+    </ul>
+    <p>The badge amounts are not added into “Settlement received (KRW)” — they are separate numbers.</p>
+    <img src="03.png" alt="2026-11 ➕ +3,000,000 Queued for next settlement · special payment from the CEO, ⏸ +500,000 Held">
+    <img src="04.png" alt="2026-12 ⏸ +13,216,156 = payout + extra, Held · advance settlement">
+</div>
+
+<h2 class="gd-sec">③ Settlement tab</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4</div>
+    <h3>[Settlement] is the totals by buyer</h3>
+    <p>For each buyer it shows the number of vehicles, “Settlement payout” (the total you are due) and “Paid” (the money already received). Use it to see which buyer's cars still have settlement to come in.</p>
+    <img src="05.png" alt="Settlement — vehicles, Settlement payout and Paid by buyer">
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>You see <strong>your own settlement only</strong>. Even if you share your portal with Management, the settlement items (the Settlement tab, Settlement pending, monthly settlement amounts, in-progress settlements, margin rate) are not shown to them.</li>
+        <li>“Awaiting confirmation” amounts are estimates. They can change when confirmed, so do not make promises based on those numbers.</li>
+        <li>The reason on an adjustment row is exactly what the ERP settlement staff wrote.</li>
+    </ul>
+</div>

@@ -1,0 +1,86 @@
+<!-- Payment requests — a real round trip captured with local guide car 11가1001 (Kim (sales) → local ERP vehicle 300, buyer GUIDE SAMPLE TRADING) (2026-11-14).
+     On the ERP side, [입금 확인] and [거절] were pressed with the local ERP finance account (finance@car-erp.test). The ERP panel is cropped to the request row only (the remitter field is below it).
+     Amounts and reasons are examples. The balance confirmation box is a browser dialog, so it is described in text with no picture. -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    This tells ERP finance to send money to the dealer. Go to “Finance · Receivables · Shipping” → [Inventory] → [Awaiting payment] and press [Deposit], [Balance] or [Deposit (CEO)] on the car's row.
+    When the ERP confirms or rejects it, the result comes to the chip on that row and to the bell (🔔) at the top right. You do not need to say it separately on KakaoTalk.
+</p>
+
+<h2 class="gd-sec">① Send a request</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>[Inventory] tab → [Awaiting payment]: find the car and enter the amount</h3>
+    <p>Awaiting payment shows only cars that still have money to pay to the dealer. Type the vehicle number in the search box on the right and only that car remains. Enter the amount to send in the “Amount (KRW)” field at the right of the row.</p>
+    <img src="01.png" alt="Inventory tab, Awaiting payment — 11가1001, 3,000,000 in the amount field">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>Press [Deposit] and a “Deposit Requested” chip appears</h3>
+    <p>ERP finance staff get an alert. The chip shows the type and the amount together, so check that it went out correctly. You cannot press the same type again; the button changes to [Deposit · resend] (see “Resend” below).</p>
+    <img src="02.png" alt="Deposit Requested · 3,000,000 chip and the Deposit · resend button" width="480">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3 · ERP</div>
+    <h3>ERP finance presses [입금 확인] (confirm payment) or [거절] (reject) in the vehicle panel</h3>
+    <p>When that car is opened in the ERP “차량 관리” (Vehicle management), the request row (type, amount, who requested it, date) is at the very top. There is nothing for the salesperson to do. Just wait.</p>
+    <img src="03.png" alt="ERP vehicle panel — deposit request of 3,000,000 KRW, confirm payment and reject buttons" width="440">
+</div>
+
+<h2 class="gd-sec">② Get the result</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4</div>
+    <h3>When it is confirmed, a green “Deposit Confirmed”</h3>
+    <p>The chip turns green and “New” shows in the bell. The button goes back to [Deposit].</p>
+    <img src="04.png" alt="Deposit Confirmed · 3,000,000" width="480">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 5</div>
+    <h3>For the balance you can leave the amount empty and press [Balance]</h3>
+    <p>If the field is empty, a confirmation box appears: “The balance request will be sent for the full remaining amount OO KRW (incl. selling fee, per ERP unpaid).” If the amount is right, press [OK]. If a deposit request is still open, it tells you that amount too, so enter the amount yourself so the same money is not sent twice.</p>
+    <img src="05.png" alt="Balance Requested · 13,500,000 next to Deposit Confirmed" width="480">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 6 · ERP</div>
+    <h3>If the ERP rejects it, it is sent back with a reason</h3>
+    <p>When the money cannot be sent now, for example because the buyer's money has not come in yet, ERP finance presses [거절] and writes the reason. A rejection comes to board only, with no Alimtalk.</p>
+    <img src="06.png" alt="ERP board request rejection box — balance 13,500,000 KRW, rejection reason" width="448">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 7</div>
+    <h3>See the reason in the red “Rejected ⓘ” chip and in the bell</h3>
+    <p>Press the ⓘ on the chip or open the bell at the top right and the reason is shown as written. When things are sorted out, just request again on the same car.</p>
+    <img src="07.png" alt="Deposit Confirmed, Balance Rejected ⓘ" width="480">
+    <img src="08.png" alt="Bell — rejection reason for the 11가1001 balance, Deposit Confirmed" width="380">
+</div>
+
+<h2 class="gd-sec">③ Resend and Deposit (CEO)</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 8</div>
+    <h3>If there is no answer, [Deposit · resend]</h3>
+    <p>While a request is open, the button changes to “resend”. Press it and a confirmation box shows the vehicle, type, amount and round, then the same request is sent once more. Leave the amount empty to keep the first amount, or enter one to send it with that amount instead. The chip gets “resent N/5”, and you can do this up to 5 times.</p>
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 9</div>
+    <h3>When the person in charge is away, [Deposit (CEO)]</h3>
+    <p>What is sent is the same as a deposit; only the recipient is fixed as the <strong>CEO</strong>, whatever the time. Use it when it is urgent and the person in charge is on leave or out of the office. It is counted separately from a normal deposit, so both can be open at once.</p>
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>The Alimtalk for deposits and balances is sent by the ERP. During weekday daytime it goes to Management and Operations managers; at other times and on weekends it goes to Operations managers.</li>
+        <li>A request is closed only by a confirmation or rejection in the ERP. If you sent one by mistake, tell the ERP staff directly (board has no cancel button).</li>
+        <li>A car that is fully paid leaves Awaiting payment and moves to [General stock] or [Pre-shipment stock].</li>
+        <li>Turn on “Enable phone alerts” and the result also comes to your phone (the button at the bottom of the bell).</li>
+    </ul>
+</div>
