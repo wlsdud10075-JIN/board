@@ -1,7 +1,7 @@
 <!-- Fixing a car on the admin screen — captured with the local operations manager account Jeong, team lead (정팀장) (2026-11-14).
      A fake car 11가1005 (registered by Kim (sales), awaiting reply) was made, then: region corrected → rolled back from awaiting reply to inspected → deleted.
      The re-send button is from the screen of guide car 11가1002, which had gone to the ERP; it was not pressed. Salesperson names in the list that look like real names were masked.
-     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data. -->
+     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data; en-02..07 use a fresh fake copy of 11가1005 (edited, then deleted) and guide car 11가1002. -->
 
 <p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
     This is the screen for fixing a car when a salesperson entered something wrong or the car is stuck at the wrong stage. Open it from “Admin” in the left menu.
@@ -27,7 +27,7 @@
     <div class="gd-n">Step 2</div>
     <h3>Press [✏️ Edit] on that row and the edit panel opens on the right</h3>
     <p>The vehicle no. and VIN can be edited <strong>only for cars that have not gone to the ERP yet</strong> (marked “typo correction allowed”). Below them come source, origin category, region, amounts, status, buyer verdict, inspection memo, payment info and remitter.</p>
-    <img src="02.png" alt="Edit panel for 11가1005 — vehicle no. typo correction allowed, region 경기 수원시, status Awaiting reply" width="440">
+    <img src="en-02.png" alt="Edit panel for 11GA1005 — vehicle no. typo correction allowed, region 경기 수원시, status Awaiting reply" width="440">
 </div>
 
 <div class="gd-step">
@@ -38,14 +38,14 @@
         <li>The status changes at once, skipping the usual order. Before you change it, agree with the salesperson which stage to go back to.</li>
         <li>For a car wrongly chosen as a Self-inspected purchase, change “Origin category” to Encar or another one and it goes back to being an Inspection target.</li>
     </ul>
-    <img src="03.png" alt="Status Inspected (awaiting forward), buyer verdict None, Save (logged to audit) button" width="440">
+    <img src="en-03.png" alt="Status Inspected (awaiting forward), buyer verdict None, Save (logged to audit) button" width="440">
 </div>
 
 <div class="gd-step">
     <div class="gd-n">Step 4</div>
     <h3>[Save (logged to audit)]</h3>
     <p>“updated — changes recorded in the audit log.” appears at the top and the status in the table changes. To see which field changed from what to what, look in the audit log (the “Find who entered it in the audit log” guide).</p>
-    <img src="04.png" alt="11가1005 updated — status Inspected (awaiting forward)">
+    <img src="en-04.png" alt="11GA1005 updated — status Inspected (awaiting forward)">
 </div>
 
 <h2 class="gd-sec">③ Cars that went to the ERP — re-send and delete</h2>
@@ -54,7 +54,7 @@
     <div class="gd-n">Step 5</div>
     <h3>For a car that went to the ERP, the vehicle no. and VIN are locked</h3>
     <p>The top changes to “🔗 Already synced to car-erp — identity fields cannot be edited”. You can edit the other fields, but <strong>a value you fix here does not change in the ERP by itself.</strong> If the ERP has to change too, use the re-send below or fix it in the ERP directly.</p>
-    <img src="05.png" alt="11가1002 — Already synced to car-erp, identity fields cannot be edited" width="440">
+    <img src="en-05.png" alt="11GA1002 — Already synced to car-erp, identity fields cannot be edited" width="440">
 </div>
 
 <div class="gd-step">
@@ -65,14 +65,14 @@
         <li><strong>Delete this record</strong> — cleans up a car that was registered by mistake. Press [OK] in the confirmation box and it is deleted.</li>
     </ul>
     <p>Both buttons are shown only to Management, Operations managers and above.</p>
-    <img src="06.png" alt="Re-send to car-erp and Delete this record below the save button" width="440">
+    <img src="en-06.png" alt="Re-send to car-erp and Delete this record below the save button" width="440">
 </div>
 
 <div class="gd-step">
     <div class="gd-n">Step 7</div>
     <h3>A deleted car leaves the list and stays in the audit log</h3>
     <p>“deleted — recorded in the audit log.” appears. <strong>It is deleted in board only.</strong> If the car had already gone to the ERP, the car in the ERP stays, so clean it up there separately if needed. A deleted car cannot be re-sent.</p>
-    <img src="07.png" alt="11가1005 deleted — overview shows 0">
+    <img src="en-07.png" alt="11가1005 deleted — overview shows 0">
 </div>
 
 <div class="gd-check">
