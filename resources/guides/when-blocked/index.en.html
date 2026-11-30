@@ -1,0 +1,114 @@
+<!-- When you are stuck — collects the blocked scenes from the other chapters. The 3 pictures were shot with the local guide account Kim (sales) (김영업) (2026-11-14):
+     blocked purchase confirmation = fake car 11가1006 (Purchase pending) with no buyer picked, duplicate registration = trying to register the existing 11가1004 again (not saved), 403 = Sales entering the Admin screen address.
+     Round 2 (same day, Jin: “capture the places people often get stuck too”): on 11가1006, picking a 🔒 buyer (local ERP demo buyer), confirming with the car cost empty and confirming with no attachment, Jeong (team lead) viewing another person's portal in view only, and the admin's approval request for the 13라2053 claim — all confirmed to stop before saving or sending (the car stays Purchase pending, the claim approval line stays at 0).
+     Round 3: blocked work journal submit = briefly cleared the approval titles of local Im (director), Oh (executive) and Hong (CEO) and submitted as Lee (sales) → restored right after shooting (Lee's journal stays as a draft).
+     The wording was copied as is from the lang files.
+     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data; en-01/04/06 use a fake copy 11가1206 (Purchase pending), refused confirms only, deleted afterwards. -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    board blocks you on purpose in many places so that nothing goes to the ERP wrongly by mistake. When you are blocked, <strong>the reason is almost always written in red.</strong>
+    This chapter collects where to find that text and what the common messages mean.
+</p>
+
+<h2 class="gd-sec">① How to find the red notice</h2>
+
+<div class="gd-step">
+    <div class="gd-n">1</div>
+    <h3>If a button is greyed out and will not press — the red line right above it</h3>
+    <p>When a button cannot be pressed, it is greyed out and the reason is shown right above it with 🔒. Fix that reason and the button comes back. The example is [Confirm purchase · Send to ERP] on a car with no buyer picked. Pick a buyer under “Select buyer” above and it can be pressed.</p>
+    <img src="en-01.png" alt="Execute — 🔒 Pick a buyer before confirming the purchase, greyed-out confirm purchase button" width="440">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">2</div>
+    <h3>If you pressed but it did not save — below that field and above the button</h3>
+    <p>Red text appears right below the wrong field, and it is shown once more with ⚠ above the save button. In the right-hand panel (drawer), the screen scrolls down to the red text by itself. The example is registering again with a vehicle number that is already registered (#126 in the brackets = the car that already exists).</p>
+    <img src="en-02.png" alt="Vehicle no. 11가1004 — This vehicle number is already registered (#126)">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">3</div>
+    <h3>If the request result is “Rejected” — the chip and the bell</h3>
+    <p>When the ERP rejects a request, a red “Rejected ⓘ” chip is attached, and the reason also arrives in red in the bell at the top. Press the chip and the reason and amount open up (see the “Payment requests” guide).</p>
+</div>
+
+<h2 class="gd-sec">② Where people often get stuck</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Purchases</div>
+    <h3>Register, edit, delete</h3>
+    <ul>
+        <li>“This vehicle number is already registered (#number)” — the same car is on board. A car that ended as rejected also remains, so it blocks you. To do it again, delete that car and register, or ask Management to roll back its status (see the “Fixing a car on the admin screen” guide). The screen is picture 2 above.</li>
+        <li>“Encar is blocking lookups from the board server” — Encar blocked it on their side, so pressing [Extract] again gives the same result. The link was entered, so just type the plate, region and car cost yourself and save.</li>
+        <li>“Encar lookup limit reached (20 per 10 minutes · 200 per day)” — board stopped by itself so that it does not ask Encar too often. The count is shared by the whole company board. Press [Extract] again after about 10 minutes, or type it in yourself. If you hit the daily limit, type it in yourself for that day.</li>
+        <li>“The link is fine but Encar did not return the vehicle (HTTP 404)” — the part in brackets is the answer Encar gave. The connection may have dropped for a moment, or the listing may have been taken down on Encar. Press [Extract] once more, and if it keeps failing, type it in yourself. If you see “Extracted: encar #number” below, the link was entered (picture below).</li>
+        <li>“🔨 Auction registration closed” — for an auction source, registration is blocked after 10 a.m. on weekdays. Encar works at any time. If you really need it, ask an admin to unlock it.</li>
+        <li>The delete button is not shown — it is shown only for a car you registered yourself, before it goes to the ERP (before purchase confirmation). Other cars are deleted by Management on the “Admin” screen.</li>
+    </ul>
+    <img src="10.png" alt="Listing link — The link is fine but Encar did not return the vehicle (HTTP 404), Extracted: encar #42973053">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Confirm purchase</div>
+    <h3>[Confirm purchase · Send to ERP] in the Auction / Purchase panel</h3>
+    <ul>
+        <li>“Pick a buyer before confirming the purchase” — pick a buyer. If the car has no buyer yet, tick “Stock purchase (no buyer yet)” (see the “Stock purchase with no buyer yet” guide). The screen is picture 1 above.</li>
+        <li>“Purchase registration is blocked for this buyer” (a buyer marked 🔒 in the list) — that buyer's unpaid amount went over the limit, so the ERP locked it. The red box shows the unpaid ratio and threshold. Enter the number of cars and the reason under “ERP approval request” in that box and press [Request approval], and you can confirm purchases for as many cars as the ERP manager approves (see Step 4 of the “Confirm the purchase” guide).</li>
+        <li>“The salesperson's general stock total exceeds the cap, so this cannot be confirmed as a stock purchase” — the total of cars bought as stock purchase (no buyer yet) is over KRW 200 million. Assign a buyer, or try again after general stock goes down in the ERP (see Step 2 of the “Stock purchase with no buyer yet” guide).</li>
+    </ul>
+    <img src="en-05.png" alt="🔒 Select buyer — Purchase registration is blocked for this buyer, unpaid ratio and the ERP approval request section" width="440">
+    <ul>
+        <li>“Enter the car cost before confirming the purchase” — when you press [Confirm purchase · Send to ERP], the amounts box turns red and the reason appears below the empty field. Fill in that field. For a self-inspected car, the total sale price is blocked in the same way. This is because leaving it empty would create the car in the ERP with empty amounts and sale data.</li>
+        <li>“No quote currency picked yet” — this is a warning. If you are entering a sale price for the car, pick one of KRW, USD or EUR. If you entered a sale price but did not pick a currency, confirming is blocked.</li>
+    </ul>
+    <img src="en-04.png" alt="Amounts box in red — Enter the car cost before confirming the purchase, No quote currency picked yet, Car cost is empty" width="400">
+    <ul>
+        <li>“Attach at least one vehicle photo or document before confirming” — it appears below “Dealer vehicle attachments”. Upload at least one photo or document from the dealer and press [Confirm purchase · Send to ERP] again.</li>
+    </ul>
+    <img src="en-06.png" alt="Dealer vehicle attachments — Attach at least one vehicle photo or document before confirming" width="440">
+    <ul>
+        <li>“Reading details from the attached photos” — the account is being read from the photos, so it is blocked for about 20 seconds. Wait, or press [Confirm without account details].</li>
+    </ul>
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Portal</div>
+    <h3>My Finance (Portal)</h3>
+    <ul>
+        <li>“Resend limit (5) reached” — you resent the same request five times. Once the ERP confirms or rejects it, you can send a new one. If it is urgent, tell the recipient directly.</li>
+        <li>“OO's portal — view only” — if this line is at the very top, you are looking at someone else's portal. Pressing a button does not send a request. That Sales user sends it themselves, or a Management user that Sales user shared their portal with sends it for them (see the “Share my portal” guide).
+            <br><img src="en-07.png" alt="Kim (sales) (김영업)'s portal — view only, the View by user name row"></li>
+        <li>“An existing bundle is missing buyer_id in the response, so the shipping request was blocked” — the buyer is missing from the bundle on the ERP side. You cannot fix it yourself, so ask the ERP staff to fill in the buyer of that bundle.</li>
+        <li>The portal looks empty — ask Management to check the ERP salesperson link of your account (“User Management”).</li>
+    </ul>
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Approval</div>
+    <h3>Work journal and claims</h3>
+    <ul>
+        <li>Work journal “No director, executive or CEO is assigned in the approval line” — when you press [Submit], it appears as a red line above the table. You cannot fix it yourself, so ask the System Admin to assign the approval titles. What you wrote is saved automatically and stays as it is, so press [Submit] again once they are assigned.</li>
+    </ul>
+    <img src="en-09.png" alt="Work journal — No director, executive or CEO is assigned in the approval line">
+    <ul>
+        <li>Claims “Past arrival + 14 days” — for a claim marked with a red “Over 14 days” in the list, the approval request works only after you enter “Reason to process after the window” in the lower part of the report and press [Save]. If you press [Send request] without entering it, a red notice appears inside the approval line window and the request is not sent.</li>
+    </ul>
+    <img src="en-08.png" alt="Approval line · request #2 window — Past arrival + 14 days — enter and save the reason first" width="420">
+</div>
+
+<h2 class="gd-sec">③ When the screen does not open at all</h2>
+
+<div class="gd-step">
+    <div class="gd-n">4</div>
+    <h3>“403 FORBIDDEN” — a screen your role cannot open</h3>
+    <p>You entered the address of a screen that is not in your menu, or your account was set to inactive. Go back in through a screen in the left menu, and if this appears on a screen you normally use, ask Management to check your account status.</p>
+    <img src="en-03.png" alt="403 FORBIDDEN" width="254">
+</div>
+
+<div class="gd-check">
+    <h3>If it still does not work</h3>
+    <ul>
+        <li>If the screen has been open for a long time, start with a <strong>refresh</strong>. On an old screen, buttons may not respond when pressed.</li>
+        <li>If it does not work and there is no red text, write down the plate number, the button you pressed and the time, and tell Management. Management can look up the record for that time in the “Audit Log”.</li>
+    </ul>
+</div>

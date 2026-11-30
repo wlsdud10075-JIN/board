@@ -1,0 +1,52 @@
+<!-- Find who entered it in the audit log — captured with the local operations manager account 정팀장 (2026-11-14).
+     Example = the fake car 11가1005 that was created, edited and deleted in the “Fixing a car on the admin screen” chapter; the transfer table is filtered to “Register purchase in ERP” for the guide car 11가1001 only.
+     “Show what was sent/received” in the transfer table is not expanded in the picture because passport details could show. 
+     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data.
+-->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    This screen answers “who entered this value, and when” and “did it reach the ERP properly”. Open it from “Audit Log” in the left menu.
+    Only operations managers and above can see it. Records cannot be deleted or edited.
+</p>
+
+<h2 class="gd-sec">① Change history — who changed what</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>Type the plate number in the search box and press [Search]</h3>
+    <p>You can search by plate number, the name of the person who made the change, or a value. Nothing is searched until you press [Search] or Enter. The boxes next to it narrow the list by who changed it, item (Region, Status, Car cost and so on) and date. [Reset] clears them. <strong>Deleted cars are found too</strong> (marked “Deleted” next to the plate number).</p>
+    <img src="en-01.png" alt="Change history — 17 rows for 11GA1005: deletion, region, buyer verdict and status by Jeong, team leader (정팀장), and the values Kim, sales (김영업) entered at registration">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>One row = one field that was changed</h3>
+    <ul>
+        <li>“Time” · “Changed by” (the small numbers below are the address they connected from) · “Item” · “Change” (old value → <strong>new value</strong>).</li>
+        <li>A row with a green item and “∅ → value” is <strong>the value first entered at registration</strong>. In the example, Kim, sales (김영업) entered the region “경기 수원시” at registration, and Jeong, team leader (정팀장) changed it to “경기 화성시” at 10:02.</li>
+        <li>A purple item is a status change and a red one is a deletion. If “Changed by” says “System”, it was changed by an automatic process (an ERP response, the inspection link and so on), not by a person.</li>
+    </ul>
+    <p>Values such as account numbers and passport numbers are kept hidden here as well.</p>
+</div>
+
+<h2 class="gd-sec">② car-erp transmission — did it reach the ERP properly</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3</div>
+    <h3>Find the car by plate number in the “car-erp transmission” table below</h3>
+    <p>This is the record of what board sent to the ERP (and to the in-house AI and others). You can filter by type with “Event” (Register purchase in ERP, Portal request, Shipping request, Signature request and so on) and by success or failure with “Response”.</p>
+    <ul>
+        <li>“Response” — “Created in ERP” means it went over for the first time. “Already in ERP — topped up only” means it was sent again and only empty fields and photos were filled. A red chip means it failed, so read the reason under “Content”.</li>
+        <li>“Content” — shows the ERP vehicle number, the number of photos attached, and the fields that were <strong>left as is</strong> because the ERP already had a value. Press “Show what was sent/received” to open the actual values that went back and forth.</li>
+    </ul>
+    <img src="en-02.png" alt="car-erp transmission — 3 rows of Register purchase in ERP for 11GA1001: Created in ERP, Already in ERP — topped up only">
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>If someone says “I entered it in board but it is not in the ERP”, first find that car in the transfer table. No record means it was never sent. If it failed, fix it as the reason says and send it again with [Re-send to car-erp] on the “Admin” screen.</li>
+        <li>A field that already has a value in the ERP often does not change even when board sends it again (“Left as is”). In that case, fix it directly in the ERP.</li>
+        <li>Questions asked to the work guide chatbot do not appear in this table.</li>
+    </ul>
+</div>

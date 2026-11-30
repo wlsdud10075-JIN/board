@@ -1,0 +1,67 @@
+<!-- User management — captured with the local operations manager account Jeong, team lead (정팀장) (2026-11-14). A fake account “Guide Newcomer (가이드 신입)” (guide-new@local.test, phone 010-0000-0000) was created and deactivated.
+     Account names and emails in the list that look like real names were masked in the pictures. Assigning levels and approval titles is not covered in this guide (that is for System admins and Top managers).
+     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data. -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    This is the screen for creating a board account for new staff, setting the role and blocking people who have left. Open it from “User Management” in the left menu.
+    It is used by Management, Operations managers and above.
+</p>
+
+<h2 class="gd-sec">① View the list</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>Search by name, email or phone number, and filter with the chips</h3>
+    <p>Type in the search box and press [Search] (or Enter). The chips below (User — Sales, Inspection, Auction, Management / Work manager / Top manager / System admin) filter as soon as you press them, and clear when pressed again. On the right, choose how many people to show per page.</p>
+    <p>Accounts of a higher level than yours are shown as “Higher tier only” and cannot be edited.</p>
+    <img src="en-01.png" alt="User management — search box, level chips, account table (Higher tier only, Edit, Deactivate)">
+</div>
+
+<h2 class="gd-sec">② Create a new account</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>[+ Add user] → fill in the fields and [Save]</h3>
+    <ul>
+        <li>“Name” and “Email (login ID)” — the person signs in with this email.</li>
+        <li>“Mobile (AlimTalk recipient)” — Alimtalk messages such as claim approvals go to this number. If it is empty, no Alimtalk is sent.</li>
+        <li>“Role” — Sales / Inspection / Auction / Management. The menus shown depend on the role.</li>
+        <li>“car-erp sales email” (Sales only) — enter it <strong>only when the sales email registered in the ERP is different from the login email</strong>. If they are the same, leave it empty. When a confirmed car goes to the ERP, the salesperson in charge is found by this email, and “My Finance (Portal)” also loads the person's ERP information by this email. If it is wrong, the portal looks empty.</li>
+        <li>“respond.io agent email” (Sales only) — only when the chat agent email is different from the login. Usually left empty.</li>
+        <li>“Password” — the first password (6 or more characters). Tell the person separately.</li>
+    </ul>
+    <img src="en-02.png" alt="Add user — Guide Newcomer (가이드 신입), role Sales, car-erp sales email, password, Active account" width="420">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3</div>
+    <h3>Once saved, the account appears in the list right away</h3>
+    <p>The “car-erp sales match” column shows the linked ERP email. “—” means the account is not linked to the ERP (accounts that are not Sales usually show “—”).</p>
+    <img src="en-03.png" alt="Guide Newcomer (가이드 신입) — Sales (영업), guide-new.erp@local.test, Active">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4</div>
+    <h3>For Inspection (an inspector), set the “Assigned region”</h3>
+    <p>When you choose “Inspection” as the role, an “Assigned region” field appears. Cars in that region are assigned automatically on the inspection screen, and the region inspection Alimtalk also goes here. When editing, leave “Password” empty and the current password stays.</p>
+    <img src="en-05.png" alt="Edit user — role Inspection, Assigned region field, password: Leave blank to keep current" width="420">
+</div>
+
+<h2 class="gd-sec">③ Block people who have left</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 5</div>
+    <h3>Press [Deactivate] — the account is not deleted</h3>
+    <p>The status changes to “Inactive” and the person can no longer enter the work screens. The cars and records that person registered stay as they are. To let them use it again, press [Activate]. You cannot deactivate your own account.</p>
+    <p>The ERP account must be blocked too. Do that separately in ERP user management.</p>
+    <img src="en-04.png" alt="Guide Newcomer (가이드 신입) — Inactive, Activate button">
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>Management cannot change their own role (so they do not lose user management by themselves).</li>
+        <li>When a role is changed between Sales and Management, the “Share my portal” link is removed automatically. If needed, the salesperson ticks it again in the portal.</li>
+        <li>Levels (Operations manager, Top manager, System admin) and the work journal approval titles are set only by System admins and Top managers. Those fields are shown only on their screens.</li>
+    </ul>
+</div>

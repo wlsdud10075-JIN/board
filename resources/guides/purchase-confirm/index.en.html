@@ -1,0 +1,107 @@
+<!-- Confirm the purchase — shot while really confirming the local guide car 11가1001 (Kim, sales) until the vehicle appeared in the local ERP (2026-11-13).
+     The dealer documents are fake pictures of a bankbook copy, business registration and business card marked “업무 가이드 예시” (work guide example); the buyer is “GUIDE SAMPLE TRADING” in the local ERP.
+     Amounts and rates are examples. The info search is what the real GPU PC read.
+     11-27 — FX rates box (pictures 11 and 12, T/T buying basis) and automatic filling of the rate fields (picture 13). The closing rate numbers are local example values.
+     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data. -->
+
+<p style="margin:0 0 14px;color:#4b5563;line-height:1.65">
+    This is the step where you actually buy the car the buyer accepted. On “Auction / Purchase”, enter the amounts, buyer, dealer documents and payment info, then press [Confirm purchase · Send to ERP] and the car moves to ERP stock. If you could not fill everything in one go, press [Save only] to keep what you entered and continue later.
+    <strong>The account, selling fee and seller must be entered before you confirm</strong> — the ERP uses only the first values it receives and does not change them even if board sends them again later.
+</p>
+
+<h2 class="gd-sec">① Amounts</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>On “Auction / Purchase”, press the car's row</h3>
+    <p>Only cars the buyer accepted are listed here. Press “Pending execution · click” in the “Process” column and a panel opens on the right.</p>
+    <img src="en-01.png" alt="Auction / Purchase control panel — 11GA1006, Pending execution">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>Fill in the “Amounts” section</h3>
+    <ul>
+        <li>“Car cost (KRW)” — the total you pay the dealer (selling fee included). The value from the planned purchase is already there.</li>
+        <li>“Selling fee (KRW)” — the dealer's share of that total. When you enter it, “Final purchase price” right below changes to the car cost minus the selling fee. Leave it empty if there is none.</li>
+        <li>“Total sale price” — the total you receive from the buyer (freight included), in the “Quote currency”.</li>
+        <li>“Freight (USD)” — freight is entered in dollars.</li>
+        <li>“Rate USD” and “Rate EUR” — when you open the panel, the current rate (T/T buying) is already there. If the rate agreed with the buyer is different, change it.</li>
+    </ul>
+    <p>“Freight (auto)” and “Sale price (auto)” are calculated for you (sale price = total sale price − freight). “Ideal total” below is for reference only.</p>
+    <img src="en-02.png" alt="Amounts section — car cost, selling fee, total sale price, freight, rates and the automatically calculated sale price" width="400">
+    <p><strong>The rate fields are filled automatically only when they are empty.</strong> If you see “Filled with the current rate (as of ○○, T/T buying)” under the fields, the value was filled automatically. You can change the numbers, and they are saved only when you press [Save only] or confirm the purchase.</p>
+    <img src="en-13.png" alt="Rate USD 1316 and Rate EUR 1437 are filled in, with the “Filled with the current rate” note below" width="408">
+    <ul>
+        <li>A car with a rate entered in even one field is not changed.</li>
+        <li>A car that has already gone to the ERP is not changed automatically. To fix it, open the car on “Purchases (Invoice)” and enter it yourself under “Resend the amount”.</li>
+    </ul>
+    <p><strong>See the rates in the “FX rates” box at the top of the screen.</strong> The same box is under the title of three screens: “Auction / Purchase”, “Awaiting forward” and “Purchases (Invoice)”. The values are the same as in the ERP.</p>
+    <ul>
+        <li>“Live · T/T buying” — the current rate (USD, EUR) and the time it was received. Press ↻ to load it again.</li>
+        <li>“Closing rates” — the “T/T buying” rate for the day shown in the date field. At first it is the most recent closing day.</li>
+    </ul>
+    <img src="en-11.png" alt="FX rates box at the top of Auction / Purchase — Live T/T buying USD and EUR, Closing rates 2026-11-25 T/T buying" width="720">
+    <p>To see the closing rate of a past date, press the date field and pick the date. If you pick a weekend or public holiday, the value of the last business day before it is shown, and the real date appears next to it, like “close of 11/20”. Press [Latest] to go back to the most recent close.</p>
+    <img src="en-12.png" alt="FX rates box — closing date 2026-11-22 is picked, the close of 11/20 is shown, with the Latest button next to it" width="415">
+    <p>You cannot pick today or a future date. If “No closing rates for this date” appears, the ERP has no value for that day.</p>
+</div>
+
+<h2 class="gd-sec">② Buyer and dealer documents</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3</div>
+    <h3>Pick the buyer under “Buyer / Consignee”</h3>
+    <p>The list shows your buyers registered in the ERP. A buyer marked 🔒 has been locked by the ERP because unpaid amounts have built up, so the purchase cannot be confirmed — if you must buy for that buyer, request ERP approval as in Step 4 below. If you are buying the car first with no buyer, tick “Stock purchase (no buyer yet)” (see the “Stock purchase with no buyer yet” guide).</p>
+    <img src="en-03.png" alt="Buyer selection — [CLAIMDEMO] VILLA MOTORS, unpaid ratio 0% / threshold 50%" width="440">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4</div>
+    <h3>If you must buy for a locked (🔒) buyer — [Request approval]</h3>
+    <p>When you pick a 🔒 buyer, a red box shows the unpaid ratio and the “ERP approval request” section. Enter how many more cars you will register for this buyer and the reason (5 characters or more), then press [Request approval]. Amounts are not sent. An ERP manager sees it in the approval list and approves or rejects it (they may approve fewer cars).</p>
+    <img src="en-08.png" alt="Locked buyer — unpaid ratio, ERP approval request section (number of cars, reason, Request approval button)" width="440">
+    <p>After you request, it changes to “Pending”. If you entered the wrong number of cars, press [Cancel request] and request again. When it is approved, the result arrives in the bell at the top, and when you press [Refresh] in the panel the box turns yellow and shows “Approved · N left · until (date)”. From then on you can confirm purchases for that buyer — the count goes down by one each time you confirm, and the buyer is locked again when 7 days have passed since the approval or the count is used up. If you need more, request again in the same section. If it is rejected, the reason is shown, and you can change the reason and request again.</p>
+    <img src="en-09.png" alt="Approved buyer — Approved · 1 left · expiry date, section for requesting more" width="440">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 5</div>
+    <h3>Upload the photos and documents from the dealer, then [Find info in images]</h3>
+    <p>Use [＋ Add photos/documents] under “Dealer vehicle attachments” to upload the bankbook copy, business registration, business card and vehicle photos (up to 10). With no attachment at all, the purchase cannot be confirmed. After uploading, press [Find info in images] and it reads the account, owner, seller and contact and shows them as candidates (about 20 seconds).</p>
+    <img src="en-04.png" alt="Three dealer vehicle attachments and the Find info in images button" width="440">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 6</div>
+    <h3>Check the candidates and press the [Use …] button on the right ones</h3>
+    <p>The candidates that were read appear in the blue box. If they are right, press [Use for vehicle] (payment info), [Use as seller] and [Use as contact]. They are saved the moment you press, and the fields below are filled. If something was read wrongly, fix it in the field yourself. <strong>Always check the candidates against the photo</strong> — if the photo is rotated or blurry, it may be read wrongly.</p>
+    <img src="en-05.png" alt="Seller, contact and account candidates, and the payment info and seller filled in after applying" width="440">
+</div>
+
+<h2 class="gd-sec">③ Confirm</h2>
+
+<div class="gd-step">
+    <div class="gd-n">Step 7</div>
+    <h3>If you have not filled everything yet, [Save only]</h3>
+    <p>There are two buttons at the very bottom of the panel. The purple [Save only] saves the amounts, buyer and account you entered and the photos you uploaded on board only, and closes the panel — nothing is sent to the ERP, and the car stays “Purchase pending”. “Saved what you entered (nothing was sent to the ERP)” appears briefly at the top right of the screen. When you open it again, the values you entered are still there. It saves even if there is no buyer or attachment yet.</p>
+    <img src="en-10.png" alt="Execute — the Confirm purchase · Send to ERP button and the Save only button" width="440">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 8</div>
+    <h3>Press [Confirm purchase · Send to ERP] and the car moves to ERP stock</h3>
+    <p>Press the green [Confirm purchase · Send to ERP]. The button changes to “Working…” and a blue line appears below it — the photos are being uploaded, so wait and do not close the panel. If the button is greyed out, the red line above it says why (no buyer picked, locked buyer, no attachment, no car cost and so on). When it is confirmed, the notice below appears, and a moment later “synced to car-erp” appears at the bottom right. In the purchase list it changes to “Synced to ERP”.</p>
+    <img src="en-06.png" alt="11GA1006 — Purchase confirmed processed.">
+    <img src="en-07.png" alt="1 synced to car-erp — ERP transfer complete" width="310">
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>If you enter the account, selling fee or seller after confirming, they do not go into the ERP. In that case they must be fixed directly in the ERP.</li>
+        <li>While the info search is running, confirming the purchase is locked. If you must confirm urgently without an account, press [Confirm without account details].</li>
+        <li>If you confirm with the sale amounts empty, the car is created in the ERP with no sale price. Fill it in later with “Resend the amount” in the purchase panel (see the “Fix a car after it went to the ERP” guide).</li>
+        <li>If the buyer says they cannot buy and the car will not be bought, open that car's panel on “Purchases (Invoice)” and delete it (see the “Delete and register again” guide). For a car from an auction source, press [Failed] in this panel.</li>
+    </ul>
+</div>

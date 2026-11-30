@@ -1,0 +1,112 @@
+<!-- Vehicle transport dispatch — a record of pressing through from start to finish on local with the account “Kim (sales)” (김영업), a fake vehicle (12가3456) and a fake company (Wika, 위카) (2026-11-13).
+     Amounts, plates, phone numbers and names are all examples. Screen labels are exactly as in lang/ko/transport.php.
+     EN pictures (en-NN.png) recaptured 2026-11-30 with the English UI on current local fake data. -->
+
+<div class="gd-step">
+    <div class="gd-n">Once, beforehand</div>
+    <h3>Management adds the companies and numbers on the “Transport companies” screen</h3>
+    <p>On “Transport companies” in the sidebar, enter the company name and press [Add company], then enter a phone number and name under that company and press [Add number]. You can add several numbers, and they appear on the Sales screen as soon as you add them.</p>
+    <p>Only Management and above can see this screen. If there is no company at all on the Sales screen, it says “No companies yet”, so ask Management to add one.</p>
+    <img src="en-01.png" alt="Transport companies screen — two companies and their numbers">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 1</div>
+    <h3>Sales presses the car in the purchase list and opens the “Transport” tab</h3>
+    <p>Press the car's row in the “Purchases (Invoice)” list and a panel opens on the right. Among the tabs at the top, press [Transport]. This tab opens whatever stage the car is at.</p>
+    <p>Fill it in, in the order below.</p>
+    <ul>
+        <li>“Transport company” — pick the company to send to. It goes to every number registered for that company.</li>
+        <li>“Extra number” — enter it only when you want to add one more number that is not in the list.</li>
+        <li>“Vehicle location” — enter the address where the car is parked, in one line.</li>
+        <li>“Destination” — press where the car will go: 홈플, 화물 (cargo) or 야드 (yard).</li>
+        <li>“Send from attachments” — the photos uploaded on this car's “Files” tab are shown small, and at first all are checked. Press only the photos you do not want to send to take them out, and only the rest are attached to the company link screen (if there are no attachments, this field is not shown).</li>
+        <li>“Upload more photos” — only when you want to attach more photos that are not in the attachments (business card, vehicle exterior). Up to 5 in total together with the ones picked from the attachments.</li>
+        <li>“Message” — leave it as it is or rewrite it.</li>
+        <li>“Wanted dispatch time” — pick the date and time you want them to come (optional; if empty, as soon as possible). It is shown large at the top of the link screen the company opens. It is not included in the Alimtalk text.</li>
+    </ul>
+    <p>Check that your name and the Management user in charge are shown under “Also notified”, then press [Send dispatch request]. The request goes out the moment you press.</p>
+    <img src="en-02.png" alt="Transport tab — company, vehicle location, destination and wanted dispatch time (12-03 10:00) filled in" width="440">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 2</div>
+    <h3>“Requested” appears under “Request history”</h3>
+    <p>After you send, “Dispatch request sent (5 recipients).” appears at the top, and a new round (Round 4 in the picture) is created as “Requested” under “Request history” below. Name tags also show who it went to.</p>
+    <p>The “Destination” you picked is also written to the stock location in the ERP. “ERP stock location 홈플 sent” at the very bottom shows that.</p>
+    <img src="en-03.png" alt="Request history — Round 4 Requested, wanted dispatch 12-03 (Thu) 10:00" width="400">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 3 · Alimtalk</div>
+    <h3>The “배차 요청” (dispatch request) Alimtalk goes to every company number and to Sales and Management</h3>
+    <div class="gd-bubble">[배차 요청] 헤이맨
+
+헤이맨에서 12가3456 차량의 탁송 배차를 요청드립니다.
+
+■ 차량: 12가3456
+■ 차량 위치: 경기 안산시 단원구 OO매매단지 B-12
+■ 요청 일시: 11-13 15:34
+
+아래 버튼에서 차량 사진과 위치를 확인하신 뒤 배차 가능 여부(배차완료/배차거절)를 알려 주세요.
+이 메시지는 헤이맨가 배차를 요청한 탁송 업체 담당자와 요청 영업담당자에게 발송됩니다.<small>It has a [배차 확인] (check dispatch) button · the plate and address are examples</small></div>
+    <p>Photos are not included in the Alimtalk. They are shown on the screen that opens when you press the [배차 확인] button. Sales and Management get the same Alimtalk, but with that button they can only view.</p>
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 4 · What the transport company sees</div>
+    <h3>The company presses [Dispatched] or [Decline] on the link screen</h3>
+    <p>The company's contact sees this screen without signing in. The blue box at the top shows the wanted dispatch time (only when it was entered). They check the vehicle location, destination and photos, enter “Your name” and press [Dispatched]. If they cannot go, they enter “Reason” and press [Decline].</p>
+    <img src="04.png" alt="Transport dispatch request screen the company sees — wanted dispatch time 11-18 (Wed) 10:00 at the top" width="300">
+    <p>Even with several numbers, the answer of <b>the one person who presses first</b> decides it. If someone else opens it after that, they only see “Already handled” with who handled it and when.</p>
+    <img src="06.png" alt="Already handled request screen" width="300">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 5 · Alimtalk and the bell</div>
+    <h3>Sales and Management receive the “배차 결과” (dispatch result)</h3>
+    <div class="gd-bubble">[배차 결과] 12가3456
+
+담당자님, 요청하신 12가3456 차량의 탁송 배차 결과를 안내드립니다.
+
+■ 결과: 배차완료
+■ 업체: 위카
+■ 처리: 김기사 010-****-0001 · 11-13 15:34
+■ 사유: —
+
+사내 업무 시스템(board) 매입예정 탁송 탭에서 상세를 확인하고 다음 단계(매입잔금 요청 등)를 진행해 주세요.
+요청한 영업담당자와 담당 관리자에게 발송됩니다.<small>If declined, it says “결과: 배차거절” (result: declined) with the reason the company wrote</small></div>
+    <p>The same content also appears in the bell at the top right of the board screen. If you turned on phone alerts, it comes to your phone too. Press that line in the bell and the car's “Transport” tab opens right away.</p>
+    <img src="en-07.png" alt="Bell — transport, Dispatched" width="382">
+    <p>You can see it at a glance in the “Transport” column of the purchase list without opening each car. A car with a request sent and waiting for an answer is <strong>In progress</strong>, a car the company accepted is <strong>Dispatched</strong>, a car the company declined is <strong>Declined</strong>, and a car never requested is “—”. If the screen is narrow, scroll the table to the right to see it. On a phone it is shown with a 🚚 mark on the car card.</p>
+    <img src="en-11.png" alt="Purchase list “Transport” column — 13RA2053 Dispatched, 60MA6005 Declined, 12GA3456 In progress" width="747">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 6</div>
+    <h3>When it shows Dispatched, Sales presses [Request balance] in the same place</h3>
+    <p>“Request history” on the “Transport” tab changes to “Dispatched” and a “Purchase balance request” section appears below it. Enter an amount, or leave it empty to request the whole unpaid amount left in the ERP. When you press [Request balance], a window asks you once to confirm the amount.</p>
+    <img src="en-08.png" alt="Request history — Dispatched and the Purchase balance request section" width="400">
+    <p>After sending, the notice below appears at the top, and the section changes to “Balance request already sent”. The dispatch info (company, handler, time) goes along as a note.</p>
+    <img src="en-09.png" alt="Notice that the balance request was sent to the ERP" width="400">
+    <img src="en-10.png" alt="Request history — Balance request already sent" width="400">
+</div>
+
+<div class="gd-step">
+    <div class="gd-n">Step 7 · ERP</div>
+    <h3>The ERP staff member confirms or rejects the request</h3>
+    <p>The purchase balance request goes to the ERP staff member by Alimtalk, and they confirm or reject it in the ERP. The result appears in the board bell and on the car's row on the portal “Inventory” tab. From here on it is the same as the “Payment requests” guide.</p>
+</div>
+
+<div class="gd-check">
+    <h3>Good to know</h3>
+    <ul>
+        <li>If the company declined or does not answer, pick another company on the same tab and send again. It is added as Round 2 under “Request history”.</li>
+        <li>While a request is waiting for an answer, you cannot send a new one (“A dispatch request is still open”). Send again after the result arrives or the link expires (5 days).</li>
+        <li>The company link opens for 5 days only. If there is no answer within that time, it changes to “No answer (expired)”.</li>
+        <li>If another stock location is already written in the ERP, a window asks whether to change it when you press “Destination”.</li>
+        <li>For a car that has not gone to the ERP yet, you can request dispatch but not the purchase balance (“Not in the ERP yet”). Press it after the purchase is confirmed.</li>
+        <li>The company contact's phone number is shown with the middle hidden everywhere: Alimtalk, bell and history.</li>
+        <li>Only the Sales user who registered the car, and the Management user that Sales user shared their portal with, can press the request and the purchase balance. To others it is shown as “Read only”.</li>
+    </ul>
+</div>
