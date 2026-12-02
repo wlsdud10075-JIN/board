@@ -325,6 +325,12 @@ class Claim extends Model
     /**
      * BUYER PRIORITY = ERP 바이어 신용도 **점수**(2026-11-11 Jin 「점수로」) — 「72점 (B)」. 이력 없음('-') = 「평가 불가」, 아직 못 받음 = 「—」.
      */
+    /** 그 차 판매 마진율 — ERP margin_rate 는 비율(0.0347). 서식은 ERP `Settlement::formatMarginRate` 그대로(×100, 소수 1자리). */
+    public function marginDisplay(): string
+    {
+        return $this->margin_rate === null ? '—' : number_format((float) $this->margin_rate * 100, 1).'%';
+    }
+
     public function creditDisplay(): string
     {
         if ($this->buyer_credit_grade === null) {

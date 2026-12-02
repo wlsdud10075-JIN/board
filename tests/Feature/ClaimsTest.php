@@ -83,7 +83,7 @@ class ClaimsTest extends TestCase
             ]], 200),
             '*/buyers/7/credit*' => Http::response(['data' => ['buyer_id' => 7, 'credit_grade' => 'B', 'credit_score' => 72, 'credit_available' => true]], 200),
             '*/api/internal/board/claims*' => fn () => Http::response($this->claimMirror['body'] ?? ['erp_claim_id' => 41, 'status' => 'created'], $this->claimMirror['status'] ?? 201),
-            '*/settlements*' => Http::response(['data' => [['vehicle_id' => 55, 'vehicle_number' => '12가3456', 'margin_rate' => 4.5, 'status' => 'paid']]], 200),
+            '*/settlements*' => Http::response(['data' => [['vehicle_id' => 55, 'vehicle_number' => '12가3456', 'margin_rate' => 0.0347, 'status' => 'paid']]], 200),
             '*' => Http::response(['data' => []], 200),
         ]);
     }
@@ -234,7 +234,8 @@ class ClaimsTest extends TestCase
         $this->assertSame(1, $c->year_purchase_count);
         $this->assertSame((int) now()->subMonths(20)->format('Y'), $c->member_since);
         $this->assertSame('12가3456', $c->purchase_history[0]['vehicle_number']);
-        $this->assertEquals(4.5, $c->margin_rate);
+        $this->assertEquals(0.0347, (float) $c->margin_rate);
+        $this->assertSame('3.5%', $c->marginDisplay());
         $this->assertSame('B', $c->buyer_credit_grade);   // BUYER PRIORITY = ERP 신용도
         $this->assertSame(72, $c->buyer_credit_score);
         $this->assertSame('72점 (B)', $c->creditDisplay());

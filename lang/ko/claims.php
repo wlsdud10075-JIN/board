@@ -55,6 +55,7 @@ return [
         'car_unpaid' => '미수 :amount · 입금률 :ratio',
         'car_unknown' => '입금 상태를 판단할 수 없습니다(환율 미입력)',
         'car_total' => '판매 :amount',
+        'car_margin' => '판매 마진율 :rate',
         'scope_note' => '이 바이어에게 판 전체 차량 기준입니다(다른 영업이 판 차 포함). [ERP 다시 불러오기]를 누르면 새 값으로 바뀝니다.',
         'pending' => '미수·입금률은 아직 받지 못했습니다(ERP 연동 대기). [ERP 다시 불러오기]를 눌러 보세요.',
     ],
