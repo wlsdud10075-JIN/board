@@ -26,7 +26,7 @@
     <table class="rep-t">
         <tr><th>MODEL</th><td>{{ $f(trim((string) $claim->brand.' '.(string) $claim->model_type)) }}</td><th>PLATE</th><td>{{ \App\Support\Plate::show($claim->vehicle_number) }}</td></tr>
         <tr><th>VIN</th><td>{{ $f($claim->vin) }}</td><th>MILEAGE ({{ __('claims.received_km_short') }})</th><td>{{ number_format($claim->received_km) }} km</td></tr>
-        <tr><th>FOB PRICE</th><td>{{ $claim->salePriceDisplay() }}</td><th>PROFIT ({{ __('claims.margin_rate') }})</th><td>{{ $claim->margin_rate === null ? '—' : rtrim(rtrim(number_format((float) $claim->margin_rate, 2), '0'), '.').'%' }}</td></tr>
+        <tr><th>FOB PRICE</th><td>{{ $claim->salePriceDisplay() }}</td><th>PROFIT ({{ __('claims.margin_rate') }})</th><td>{{ $claim->marginDisplay() }}</td></tr>
         <tr><th>{{ __('claims.arrived_at') }}</th><td>{{ $claim->arrived_at->format('Y-m-d') }} <span class="rep-muted">(ETA {{ $claim->eta_date?->format('Y-m-d') ?? '—' }})</span></td>
             <th>{{ __('claims.days_after_arrival') }}</th><td>D+{{ $claim->daysAfterArrival() }}@if ($claim->isOverdue()) <span class="rep-bad">{{ __('claims.overdue_chip') }}</span>@endif</td></tr>
         @if ($claim->isOverdue())

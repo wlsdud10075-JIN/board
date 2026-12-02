@@ -55,6 +55,7 @@ return [
         'car_unpaid' => 'Unpaid :amount · paid :ratio',
         'car_unknown' => 'Payment status unknown (no FX rate)',
         'car_total' => 'Sale :amount',
+        'car_margin' => 'Sale margin :rate',
         'scope_note' => 'Based on every car sold to this buyer (including other salespeople). Press [Reload from ERP] to refresh.',
         'pending' => 'Unpaid and paid ratio are not available yet (waiting for ERP). Try [Reload from ERP].',
     ],

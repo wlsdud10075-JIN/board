@@ -77,6 +77,7 @@
                     <span class="ml-1 text-amber-700">{{ __('claims.bs.car_unknown') }}</span>
                 @endif
                 <span class="ml-1 text-gray-500">{{ __('claims.bs.car_total', ['amount' => ($veh['currency'] ?? '').' '.$num($veh['sale_total'] ?? null)]) }}</span>
+                <span class="ml-1 text-gray-500" data-claim-margin>{{ __('claims.bs.car_margin', ['rate' => $d->marginDisplay()]) }}</span>
             </div>
         @endif
         <p class="mt-1 text-[10px] text-gray-400">{{ __('claims.bs.scope_note') }}</p>
@@ -85,6 +86,7 @@
         <div class="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-gray-600">
             <span>{{ $d->total_purchase_count === null ? '—' : __('claims.total_cars', ['count' => $d->total_purchase_count]) }}</span>
             <span>{{ __('claims.credit_label') }} <b>{{ $d->creditDisplay() }}</b></span>
+            <span data-claim-margin>{{ __('claims.bs.car_margin', ['rate' => $d->marginDisplay()]) }}</span>
         </div>
         <p class="mt-1 text-[11px] text-amber-700" data-claim-buyer-summary-pending>{{ __('claims.bs.pending') }}</p>
     @endif
