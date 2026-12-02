@@ -77,7 +77,12 @@
                     <span class="ml-1 text-amber-700">{{ __('claims.bs.car_unknown') }}</span>
                 @endif
                 <span class="ml-1 text-gray-500">{{ __('claims.bs.car_total', ['amount' => ($veh['currency'] ?? '').' '.$num($veh['sale_total'] ?? null)]) }}</span>
-                <span class="ml-1 text-gray-500" data-claim-margin>{{ __('claims.bs.car_margin', ['rate' => $d->marginDisplay()]) }}</span>
+                {{-- 마진 = ERP summary vehicle 블록(2026-12-02 — 그 차 한 대, accessor 그대로). 키가 없으면(옛 응답) 접수 때 받은 정산 마진율. --}}
+                @php
+                    $vRate = array_key_exists('margin_rate', $veh) ? $veh['margin_rate'] : $d->margin_rate;
+                    $vAmt = $veh['total_margin_krw'] ?? null;
+                @endphp
+                <span class="ml-1 text-gray-500" data-claim-margin>{{ __('claims.bs.car_margin', ['rate' => is_numeric($vRate) ? number_format((float) $vRate * 100, 1).'%' : '—']) }}@if (is_numeric($vAmt)) {{ __('claims.bs.car_margin_amount', ['amount' => '₩'.number_format((int) $vAmt)]) }}@endif</span>
             </div>
         @endif
         <p class="mt-1 text-[10px] text-gray-400">{{ __('claims.bs.scope_note') }}</p>

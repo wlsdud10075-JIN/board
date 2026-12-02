@@ -177,7 +177,7 @@ class ClaimsTest extends TestCase
             'buyer_id' => 7, 'vehicle_count' => 15, 'vehicle_count_12m' => 6, 'first_sale_date' => '2024-03-11',
             'by_currency' => [['currency' => 'USD', 'vehicle_count' => 10, 'sale_total' => 123000, 'unpaid' => 12000, 'paid_ratio' => 0.902]],
             'paid_ratio' => 0.934, 'unpaid_vehicle_count' => 2, 'fx_missing_count' => 1,
-            'vehicle' => ['vehicle_id' => 55, 'currency' => 'USD', 'sale_total' => 12000, 'unpaid' => 3000, 'unpaid_ratio' => 0.25, 'fully_paid' => false],
+            'vehicle' => ['vehicle_id' => 55, 'currency' => 'USD', 'sale_total' => 12000, 'unpaid' => 3000, 'unpaid_ratio' => 0.25, 'fully_paid' => false, 'margin_rate' => 0.0412, 'total_margin_krw' => 1234000],
         ]], 200)]);
         $this->fakeErp();
         $sales = $this->mk('김영업', 'sales', 'user', ['car_erp_salesman_email' => 'kim@ce.test']);
@@ -193,7 +193,8 @@ class ClaimsTest extends TestCase
         Volt::test('claims.index')->call('openDetail', $c->id)
             ->assertSeeHtml('data-claim-buyer-summary')->assertDontSeeHtml('data-claim-buyer-summary-pending')
             ->assertSee('15대')->assertSee('93.4%')->assertSee('12,000')->assertSee('90.2%')
-            ->assertSee('환율 미입력 1대')->assertSee('미수 USD 3,000')->assertSee('75%');
+            ->assertSee('환율 미입력 1대')->assertSee('미수 USD 3,000')->assertSee('75%')
+            ->assertSee('판매 마진율 4.1%')->assertSee('마진 ₩1,234,000');
     }
 
     public function test_buyer_summary_shows_pending_note_when_erp_has_no_endpoint(): void
