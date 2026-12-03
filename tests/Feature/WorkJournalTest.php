@@ -152,6 +152,25 @@ class WorkJournalTest extends TestCase
         Volt::test('work-journal.index')->assertSet('rows.0.task', '매입예정 확인');
     }
 
+    /**
+     * 줄을 지운 뒤 칸 저장이 엉뚱한 줄로 가던 것(2026-12-03, ssancarboard 「Undefined array key "id"」 50회).
+     * ① 입력칸 key 에 순번이 들어가 행이 밀리면 칸을 새로 만든다 ② 번호 없는 줄이 들어오면 저장 없이 DB 에서 다시 읽는다.
+     */
+    public function test_row_keys_carry_position_and_orphan_rows_are_dropped(): void
+    {
+        $w = $this->mk('김영업');
+        $this->actingAs($w);
+        $c = Volt::test('work-journal.index')->call('addRow')->call('addRow')->call('addRow');
+        $ids = array_column($c->get('rows'), 'id');
+        $c->call('deleteRow', $ids[0])->assertSeeHtml('wj-row-'.$ids[1].'-0')->assertSeeHtml('wj-row-'.$ids[2].'-1');
+
+        // 브라우저가 지워진 순번으로 보낸 저장 = 번호 없는 줄 → 화면이 멈추지 않고, 아무 줄에도 안 쓴다
+        $rows = $c->get('rows');
+        $rows[] = ['task' => '엉뚱한 저장'];
+        $c->set('rows', $rows)->assertSet('rows', fn ($r) => count($r) === 2 && isset($r[0]['id'], $r[1]['id']));
+        $this->assertSame(0, WorkJournal::where('user_id', $w->id)->firstOrFail()->entries()->where('task', '엉뚱한 저장')->count());
+    }
+
     /** 상신 = snapshot 고정(표 + board 활동) + 그날 묶음 + 결재선(빈 직급 건너뜀). 상신 뒤 수정은 서버가 거절. */
     public function test_submit_snapshots_and_builds_line_skipping_vacant(): void
     {
