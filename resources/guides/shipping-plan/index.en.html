@@ -12,7 +12,7 @@
 <div class="gd-step">
     <div class="gd-n">Step 1</div>
     <h3>Open the [Shipping request] tab → [Shipping Plan]</h3>
-    <p>Cars that are sold but have no shipping request yet are collapsed by buyer. You can group cars in advance even if the money has not fully come in — this is for preparing documents first, and the actual shipping starts after payment.</p>
+    <p>Cars that are sold but have no shipping request yet are collapsed by buyer. You can group cars in advance even if the money has not fully come in — this is for preparing documents first, and the actual shipping starts after payment. Cars whose ERP shipping date is today or earlier (already on a ship) are not listed here.</p>
     <img src="en-01.png" alt="Shipping Plan — intro text and the Request shipping button">
 </div>
 
@@ -69,5 +69,6 @@
         <li>A bundle Management has not touched yet is cancelled at once with [Cancel shipment]. A bundle Management has started on cannot be changed automatically, so write the reason and send “Request change/cancel”.</li>
         <li>If “An existing bundle is missing buyer_id in the response, so the shipping request was blocked” appears at the top of the plan screen, there is an old bundle in the ERP with no buyer. board stopped in order to protect the bundles, so tell the ERP staff.</li>
         <li>A car showing “No FX rate” means it cannot be told whether it is fully paid (it does not mean fully paid). The exchange rate must be entered in the ERP before the B/L is issued.</li>
+        <li>If a car you need is missing from the list, check its shipping date in the ERP. Once a shipping date written as a plan has passed (even if the ship is late), the car is treated as departed and drops out — fix the shipping date in the ERP and it comes back.</li>
     </ul>
 </div>
