@@ -96,7 +96,7 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     public array $salesDetail = [];           // 판매내역 펼침용 per-vehicle (바이어별 차량 리스트)
 
-    private const TABS = ['finance', 'receivables', 'inventory', 'sales', 'settlements', 'shipping', 'savings'];
+    private const TABS = ['finance', 'receivables', 'inventory', 'sales', 'settlements', 'shipping', 'savings', 'claims'];
 
     /** 적립금 종류 → lang 키. 모르는 값은 원문(ERP 가 종류를 늘려도 조용히 사라지지 않게). */
     public const SAVINGS_TYPES = ['EARNED', 'USED', 'REFUND', 'ADJUSTMENT', 'CANCELLED'];
@@ -328,6 +328,38 @@ new #[Layout('components.layouts.app')] class extends Component {
             ->get(['car_erp_vehicle_id', 'status'])->mapWithKeys(fn ($c) => [(int) $c->car_erp_vehicle_id => $c->statusLabel()])->all();
     }
 
+    /**
+     * 포털 「클레임」 탭(2026-12-03 Jin «클레임 받았던 바이어들만 얼마를 받았는지») — 이 포털 주인(접수 명의 영업 `salesman_user_id`)의
+     * 클레임을 바이어별로 묶는다. 받은 금액 = **최종 승인된 확정 금액**(`decision=approved` 의 `confirmed_amount`, 클레임 통화별 합) —
+     * 반려·진행 중은 0 으로 세지 않고 건수만. 클레임이 없는 바이어는 안 나온다. board 클레임 표만 본다(ERP 호출 없음).
+     *
+     * @return list<array{buyer:string, claims:\Illuminate\Support\Collection, received:array<string,float>, in_progress:int, rejected:int}>
+     */
+    public function claimBuyers(): array
+    {
+        $uid = ($this->viewingUser() ?? Auth::user())->id;
+        $claims = \App\Models\Claim::where('salesman_user_id', $uid)->latest('id')->get();
+
+        return $claims->groupBy(fn ($c) => $c->car_erp_buyer_id ? 'id:'.$c->car_erp_buyer_id : 'name:'.mb_strtolower(trim((string) $c->buyer_name)))
+            ->map(function ($group) {
+                $received = [];
+                foreach ($group as $c) {
+                    if ($c->decision === \App\Models\Claim::APPROVED && $c->confirmed_amount !== null) {
+                        $cur = $c->claim_currency ?: ($c->sale_currency ?: '');
+                        $received[$cur] = ($received[$cur] ?? 0) + (float) $c->confirmed_amount;
+                    }
+                }
+
+                return [
+                    'buyer' => (string) ($group->first()->buyer_name ?: ''),
+                    'claims' => $group,
+                    'received' => $received,
+                    'in_progress' => $group->filter(fn ($c) => $c->decision === null && $c->status !== \App\Models\Claim::CLOSED)->count(),
+                    'rejected' => $group->where('decision', \App\Models\Claim::REJECTED)->count(),
+                ];
+            })->values()->all();
+    }
+
     public function setTab(string $tab): void
     {
         if (! in_array($tab, self::TABS, true)) {
@@ -552,6 +584,8 @@ new #[Layout('components.layouts.app')] class extends Component {
             'sales', 'settlements' => $svc->byBuyer($email),
             // 적립금(2026-10-29 ③) = 같은 by-buyer 행의 `savings_balances[]`(ERP 가 동봉). 이력은 펼칠 때 1건씩(toggleSavings).
             'savings' => $svc->byBuyer($email),
+            // 클레임(2026-12-03 Jin) = board 클레임 표만 본다(ERP 호출 없음) — 목록은 화면이 claimBuyers() 로 그린다.
+            'claims' => ['ok' => true, 'status' => 200, 'data' => null, 'reason' => null],
             'shipping' => $this->loadShipping($email, $svc),
             default => $svc->finance($email),
         };
@@ -1592,7 +1626,7 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     {{-- 탭 --}}
     <div class="mb-3 flex flex-wrap gap-1">
-        @php $tabLabels = ['finance' => __('portal.tab.finance'), 'receivables' => __('portal.tab.receivables'), 'inventory' => __('portal.tab.inventory'), 'sales' => __('portal.tab.sales'), 'settlements' => __('portal.tab.settlements'), 'shipping' => '🚢 '.__('portal.tab.shipping'), 'savings' => __('portal.tab.savings')]; if ($this->settlementHidden()) { unset($tabLabels['settlements']); } @endphp
+        @php $tabLabels = ['finance' => __('portal.tab.finance'), 'receivables' => __('portal.tab.receivables'), 'inventory' => __('portal.tab.inventory'), 'sales' => __('portal.tab.sales'), 'settlements' => __('portal.tab.settlements'), 'shipping' => '🚢 '.__('portal.tab.shipping'), 'savings' => __('portal.tab.savings'), 'claims' => __('portal.tab.claims')]; if ($this->settlementHidden()) { unset($tabLabels['settlements']); } @endphp
         @foreach ($tabLabels as $key => $label)
             <button wire:click="setTab('{{ $key }}')"
                 class="rounded-md border px-3 py-1.5 text-[13px] font-semibold {{ $tab === $key ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white' : 'border-gray-300 bg-white text-gray-600' }}">{{ $label }}</button>
@@ -2466,6 +2500,45 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
             @empty
                 <div class="py-8 text-center text-gray-400">{{ __('portal.savings_no_buyers') }}</div>
+            @endforelse
+
+        @elseif ($tab === 'claims')
+            {{-- 클레임(2026-12-03 Jin) — 클레임이 있었던 바이어만, 바이어별로 받은 금액(최종 승인 확정 금액, 통화별 합) + 건별 줄. board 클레임 표만 본다. --}}
+            <p class="mb-3 text-[11px] text-gray-400">{{ __('portal.claims_hint') }}</p>
+            @forelse ($this->claimBuyers() as $g)
+                <div class="card-tight mb-2" wire:key="clb-{{ $loop->index }}">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-semibold text-gray-700">{{ $g['buyer'] ?: __('portal.buyer_unassigned_paren') }} <span class="text-[12px] font-normal text-gray-400">· {{ __('portal.claims_count', ['count' => $g['claims']->count()]) }}</span></span>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] text-gray-500">{{ __('portal.claims_received_total') }}</span>
+                            @forelse ($g['received'] as $cur => $amt)
+                                <span class="whitespace-nowrap rounded bg-red-50 px-2 py-0.5 text-[12px] font-semibold text-rose-800">{{ $cur }} {{ number_format($amt, fmod($amt, 1.0) === 0.0 ? 0 : 2) }}</span>
+                            @empty
+                                <span class="text-[12px] text-gray-400">—</span>
+                            @endforelse
+                            @if ($g['in_progress'] > 0)<span class="badge badge-purple">{{ __('portal.claims_in_progress', ['count' => $g['in_progress']]) }}</span>@endif
+                            @if ($g['rejected'] > 0)<span class="badge badge-gray">{{ __('portal.claims_rejected', ['count' => $g['rejected']]) }}</span>@endif
+                        </div>
+                    </div>
+                    <div class="mt-2 overflow-x-auto">
+                        <table class="tbl tbl-center">
+                            <thead><tr><th>{{ __('portal.claims_col_date') }}</th><th>{{ __('portal.col_vehicle') }}</th><th>{{ __('portal.claims_col_status') }}</th><th>{{ __('portal.claims_col_claimed') }}</th><th>{{ __('portal.claims_col_received') }}</th></tr></thead>
+                            <tbody>
+                                @foreach ($g['claims'] as $c)
+                                    <tr>
+                                        <td class="whitespace-nowrap text-gray-500">{{ $c->created_at?->format('Y-m-d') }}</td>
+                                        <td class="whitespace-nowrap text-gray-700">{{ \App\Support\Plate::show($c->vehicle_number) ?? '—' }}</td>
+                                        <td class="whitespace-nowrap"><span class="badge {{ $c->statusBadge() }}">{{ $c->statusLabel() }}</span></td>
+                                        <td class="whitespace-nowrap text-gray-600">{{ $c->amountDisplay('claim_amount') }}</td>
+                                        <td class="whitespace-nowrap font-semibold {{ $c->decision === \App\Models\Claim::APPROVED ? 'text-rose-700' : 'text-gray-400' }}">{{ $c->decision === \App\Models\Claim::APPROVED ? $c->amountDisplay('confirmed_amount') : ($c->decision === \App\Models\Claim::REJECTED ? __('portal.claims_none_paid') : '—') }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            @empty
+                <div class="py-8 text-center text-gray-400">{{ __('portal.claims_empty') }}</div>
             @endforelse
 
         @else
