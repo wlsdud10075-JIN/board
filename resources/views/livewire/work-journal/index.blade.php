@@ -119,6 +119,13 @@ new #[Layout('components.layouts.app')] class extends Component {
     /** 칸 하나가 바뀔 때마다 그 줄만 저장(자동 저장). key = "0.task" 형태. */
     public function updatedRows($value, $key): void
     {
+        // 번호 없는 줄 = 지워진 줄·바뀐 순번으로 온 저장이 만든 빈 줄(2026-12-03 ssancarboard 「Undefined array key "id"」 50회).
+        // 그대로 두면 화면이 멈춘다 — 저장하지 않고 DB 에서 다시 읽는다. 근본 원인 막기 = 아래 wire:key 에 순번(행이 밀리면 입력칸을 새로 만든다).
+        if (collect($this->rows)->contains(fn ($r) => ! is_array($r) || ! isset($r['id']))) {
+            $this->loadRows();
+
+            return;
+        }
         [$i, $field] = array_pad(explode('.', (string) $key, 2), 2, null);
         if (! in_array($field, ['time', 'location', 'task', 'note'], true) || ! isset($this->rows[$i]['id'])) {
             return;
@@ -405,7 +412,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                 <div class="w-20 shrink-0">{{ __('journal.col_time') }}</div><div class="w-28 shrink-0">{{ __('journal.col_location') }}</div><div class="flex-1">{{ __('journal.col_task') }}</div><div class="w-64 shrink-0">{{ __('journal.col_note') }}</div><div class="w-8 shrink-0"></div>
             </div>
             @forelse ($rows as $i => $r)
-                <div class="mb-2 rounded-lg border border-gray-200 p-2.5 sm:mb-0 sm:flex sm:items-start sm:gap-2 sm:rounded-none sm:border-0 sm:border-b sm:border-gray-100 sm:px-0 sm:py-2" wire:key="wj-row-{{ $r['id'] }}">
+                <div class="mb-2 rounded-lg border border-gray-200 p-2.5 sm:mb-0 sm:flex sm:items-start sm:gap-2 sm:rounded-none sm:border-0 sm:border-b sm:border-gray-100 sm:px-0 sm:py-2" wire:key="wj-row-{{ $r['id'] }}-{{ $i }}">
                     <div class="flex items-center gap-2 sm:w-20 sm:shrink-0">
                         <span class="text-[11px] font-semibold text-gray-500 sm:hidden">{{ __('journal.col_time') }}</span>
                         <input type="text" class="input-base text-center" style="width:5rem" maxlength="5" inputmode="numeric" placeholder="09:00" wire:model.live.debounce.600ms="rows.{{ $i }}.time">
