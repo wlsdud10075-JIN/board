@@ -50,6 +50,20 @@ class PortalClaimsTabTest extends TestCase
         $this->assertSame([], $groups['BETA MOTORS']['received']);
     }
 
+    public function test_search_filters_by_buyer_plate_or_vin(): void
+    {
+        $s = User::create(['name' => '김영업', 'email' => 'k@t.test', 'password' => 'password', 'role' => 'sales', 'permission' => 'user', 'is_active' => true]);
+        $this->claim($s, ['car_erp_buyer_id' => 7, 'buyer_name' => 'ALPHA TRADING', 'vehicle_number' => '12가 3456', 'vin' => 'KMHAAA111']);
+        $this->claim($s, ['car_erp_buyer_id' => 9, 'buyer_name' => 'BETA MOTORS', 'vehicle_number' => '34나5678', 'vin' => 'KMHBBB222']);
+
+        $this->actingAs($s);
+        $t = Volt::test('portal.index')->call('setTab', 'claims');
+        $this->assertSame(['ALPHA TRADING'], collect($t->set('claimSearch', 'alpha')->instance()->claimBuyers())->pluck('buyer')->all());
+        $this->assertSame(['ALPHA TRADING'], collect($t->set('claimSearch', '12가3456')->instance()->claimBuyers())->pluck('buyer')->all());
+        $this->assertSame(['BETA MOTORS'], collect($t->set('claimSearch', 'bbb222')->instance()->claimBuyers())->pluck('buyer')->all());
+        $t->set('claimSearch', '없는값')->assertSee(__('portal.claims_search_empty'));
+    }
+
     public function test_empty_when_no_claims(): void
     {
         $s = User::create(['name' => '김영업', 'email' => 'k@t.test', 'password' => 'password', 'role' => 'sales', 'permission' => 'user', 'is_active' => true]);

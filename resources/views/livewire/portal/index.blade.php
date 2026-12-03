@@ -77,6 +77,9 @@ new #[Layout('components.layouts.app')] class extends Component {
     /** 바이어가 많아지면 특정 바이어까지 스크롤해야 한다 → 이름 부분일치로 좁힌다. */
     public string $buyerSearch = '';
 
+    /** 클레임 탭 검색(바이어 · 차량번호 · 차대번호 한 칸, 2026-12-03 Jin) — board 표만 거르므로 ERP 재호출 없음. */
+    public string $claimSearch = '';
+
     /** 판매내역 차량번호/차대번호 검색(2026-11-10 클레임 접수 진입점) — 거래완료는 기본 숨김이라 **검색 중엔 서버 제외를 풀고** 전량에서 찾는다. */
     public string $vehicleSearch = '';
 
@@ -339,6 +342,13 @@ new #[Layout('components.layouts.app')] class extends Component {
     {
         $uid = ($this->viewingUser() ?? Auth::user())->id;
         $claims = \App\Models\Claim::where('salesman_user_id', $uid)->latest('id')->get();
+        // 검색 — 바이어 이름 · 차량번호(공백 무시) · 차대번호 부분일치. 바이어가 맞으면 그 바이어 건 전부, 차가 맞으면 그 건만.
+        $q = preg_replace('/\s+/u', '', mb_strtolower(trim($this->claimSearch)));
+        if ($q !== '') {
+            $claims = $claims->filter(fn ($c) => str_contains(preg_replace('/\s+/u', '', mb_strtolower((string) $c->buyer_name)), $q)
+                || str_contains(mb_strtolower(preg_replace('/\s+/u', '', (string) $c->vehicle_number)), $q)
+                || str_contains(mb_strtolower((string) $c->vin), $q));
+        }
 
         return $claims->groupBy(fn ($c) => $c->car_erp_buyer_id ? 'id:'.$c->car_erp_buyer_id : 'name:'.mb_strtolower(trim((string) $c->buyer_name)))
             ->map(function ($group) {
@@ -2504,23 +2514,30 @@ new #[Layout('components.layouts.app')] class extends Component {
 
         @elseif ($tab === 'claims')
             {{-- 클레임(2026-12-03 Jin) — 클레임이 있었던 바이어만, 바이어별로 받은 금액(최종 승인 확정 금액, 통화별 합) + 건별 줄. board 클레임 표만 본다. --}}
+            @php $clq = trim($claimSearch); @endphp
+            <div class="mb-3 flex flex-wrap items-center gap-3">
+                <input class="input-base w-auto max-w-[260px] text-[12px]" wire:model.live.debounce.300ms="claimSearch"
+                       placeholder="{{ __('portal.claims_search_ph') }}">
+            </div>
             <p class="mb-3 text-[11px] text-gray-400">{{ __('portal.claims_hint') }}</p>
             @forelse ($this->claimBuyers() as $g)
-                <div class="card-tight mb-2" wire:key="clb-{{ $loop->index }}">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="font-semibold text-gray-700">{{ $g['buyer'] ?: __('portal.buyer_unassigned_paren') }} <span class="text-[12px] font-normal text-gray-400">· {{ __('portal.claims_count', ['count' => $g['claims']->count()]) }}</span></span>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <span class="text-[11px] text-gray-500">{{ __('portal.claims_received_total') }}</span>
+                {{-- 판매내역 탭처럼 바이어별로 접었다 폈다(기본 접힘, 검색 중엔 펼침). --}}
+                <div class="card-sm mb-2" wire:key="clb-{{ $loop->index }}-{{ md5($clq) }}" x-data="{ open: {{ $clq !== '' ? 'true' : 'false' }} }">
+                    <button type="button" class="flex w-full flex-wrap items-center gap-2 text-left font-bold text-gray-800" @click="open = !open">
+                        <span class="w-3 text-gray-400" x-text="open ? '▼' : '▶'"></span>
+                        🧑 {{ $g['buyer'] ?: __('portal.buyer_unassigned_paren') }} <span class="text-xs font-normal text-gray-400">· {{ __('portal.claims_count', ['count' => $g['claims']->count()]) }}</span>
+                        @if ($g['in_progress'] > 0)<span class="badge badge-purple">{{ __('portal.claims_in_progress', ['count' => $g['in_progress']]) }}</span>@endif
+                        @if ($g['rejected'] > 0)<span class="badge badge-gray">{{ __('portal.claims_rejected', ['count' => $g['rejected']]) }}</span>@endif
+                        <span class="ml-auto flex flex-wrap items-center gap-1.5 text-[13px]">
+                            <span class="text-[11px] font-normal text-gray-500">{{ __('portal.claims_received_total') }}</span>
                             @forelse ($g['received'] as $cur => $amt)
                                 <span class="whitespace-nowrap rounded bg-red-50 px-2 py-0.5 text-[12px] font-semibold text-rose-800">{{ $cur }} {{ number_format($amt, fmod($amt, 1.0) === 0.0 ? 0 : 2) }}</span>
                             @empty
-                                <span class="text-[12px] text-gray-400">—</span>
+                                <span class="text-gray-300">—</span>
                             @endforelse
-                            @if ($g['in_progress'] > 0)<span class="badge badge-purple">{{ __('portal.claims_in_progress', ['count' => $g['in_progress']]) }}</span>@endif
-                            @if ($g['rejected'] > 0)<span class="badge badge-gray">{{ __('portal.claims_rejected', ['count' => $g['rejected']]) }}</span>@endif
-                        </div>
-                    </div>
-                    <div class="mt-2 overflow-x-auto">
+                        </span>
+                    </button>
+                    <div x-show="open" x-cloak class="mt-2 overflow-x-auto">
                         <table class="tbl tbl-center">
                             <thead><tr><th>{{ __('portal.claims_col_date') }}</th><th>{{ __('portal.col_vehicle') }}</th><th>{{ __('portal.claims_col_status') }}</th><th>{{ __('portal.claims_col_claimed') }}</th><th>{{ __('portal.claims_col_received') }}</th></tr></thead>
                             <tbody>
@@ -2538,7 +2555,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                     </div>
                 </div>
             @empty
-                <div class="py-8 text-center text-gray-400">{{ __('portal.claims_empty') }}</div>
+                <div class="py-8 text-center text-gray-400">{{ $clq !== '' ? __('portal.claims_search_empty') : __('portal.claims_empty') }}</div>
             @endforelse
 
         @else

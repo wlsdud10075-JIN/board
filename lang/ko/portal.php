@@ -382,4 +382,6 @@ return [
     'claims_col_claimed' => '청구 금액',
     'claims_col_received' => '받은 금액',
     'claims_none_paid' => '보상 없음',
+    'claims_search_ph' => '🔍 바이어·차량번호·차대번호',
+    'claims_search_empty' => '검색에 맞는 클레임이 없습니다.',
 ];

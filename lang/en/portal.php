@@ -379,4 +379,6 @@ return [
     'claims_col_claimed' => 'Claimed',
     'claims_col_received' => 'Received',
     'claims_none_paid' => 'No compensation',
+    'claims_search_ph' => '🔍 Buyer · plate · VIN',
+    'claims_search_empty' => 'No claim matches the search.',
 ];
