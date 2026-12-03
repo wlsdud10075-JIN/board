@@ -167,7 +167,7 @@ class Claim extends Model
     {
         $out = [];
         foreach (User::TOP_TITLES as $title) {
-            $out[$title] = User::where('approval_title', $title)->where('permission', 'admin')->where('is_active', true)->orderBy('id')->first();
+            $out[$title] = User::where('approval_title', $title)->where('permission', 'admin')->where('is_viewer', false)->where('is_active', true)->orderBy('id')->first();   // 👁️ 뷰어는 결재선에 없다
         }
 
         return $out;

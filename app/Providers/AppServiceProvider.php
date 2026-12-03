@@ -2,14 +2,18 @@
 
 namespace App\Providers;
 
+use App\Exceptions\ViewerReadOnlyException;
 use App\Listeners\RecordScheduledTaskRun;
 use App\Services\Assistant\OllamaClient;
 use App\Services\BizmAlimtalkService;
+use App\Support\ViewerGuard;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\ScheduledTaskFailed;
 use Illuminate\Console\Events\ScheduledTaskFinished;
 use Illuminate\Console\Events\ScheduledTaskStarting;
+use Illuminate\Database\Events\ConnectionEstablished;
 use Illuminate\Http\Request;
+use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
@@ -55,5 +59,28 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(ScheduledTaskStarting::class, [RecordScheduledTaskRun::class, 'onStarting']);
         Event::listen(ScheduledTaskFinished::class, [RecordScheduledTaskRun::class, 'onFinished']);
         Event::listen(ScheduledTaskFailed::class, [RecordScheduledTaskRun::class, 'onFailed']);
+
+        // 👁️ 뷰어(읽기 전용) 계정 — DB 에 쓰기 직전에 막는다 (Jin 2026-12-03, car-erp 미러). 연결이 새로 만들어질 때마다 붙이고
+        //    이미 만들어진 연결에도 한 번(재연결 · 테스트에서 연결 객체가 바뀐다).
+        Event::listen(ConnectionEstablished::class, fn ($e) => ViewerGuard::attach($e->connection));
+        foreach (app('db')->getConnections() as $connection) {
+            ViewerGuard::attach($connection);
+        }
+        // 뷰어가 「바꾸는 동작」을 누르면 **실행 전에** 멈춘다 — 이름으로 거르므로 빠질 수 있다 → 뒤에 DB · 서비스 입구 가드가 받친다.
+        \Livewire\on('call', function ($component, $method, $params, $context, $returnEarly) {
+            if (ViewerGuard::active() && ViewerGuard::isMutatingCall((string) $method)) {
+                $component->dispatch('viewer-blocked', message: __('common.viewer_read_only'));
+                $returnEarly(null);
+            }
+        });
+        // Livewire 요청에서 막히면 오류 창 대신 안내(화면은 그대로 남는다).
+        \Livewire\on('exception', function ($component, $e, $stopPropagation) {
+            if ($e instanceof ViewerReadOnlyException) {
+                $stopPropagation();
+                $component->dispatch('viewer-blocked', message: $e->getMessage());
+            }
+        });
+        // 메일은 어디서 보내든 뷰어 요청이면 보내지 않는다.
+        Event::listen(MessageSending::class, fn () => ViewerGuard::active() ? false : null);
     }
 }

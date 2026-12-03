@@ -42,6 +42,7 @@ class SsancarInspection
     /** @param array<string,mixed> $payload */
     public static function post(array $payload): Response
     {
+        ViewerGuard::deny();   // 👁️ 검차 큐 쓰기
         $body = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $ts = (string) time();
         $sig = hash_hmac('sha256', $ts.'.'.$body, (string) config('services.ssancar_inspection.hmac_secret'));

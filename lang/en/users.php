@@ -76,4 +76,8 @@ return [
     'filter_perm_user' => 'User',
     'count' => ':count users',
     'search_empty' => 'No users match.',
+    // Viewer (read-only) account (2026-12-03)
+    'viewer_label' => 'Viewer (read-only)',
+    'viewer_short' => 'Viewer',
+    'viewer_note' => 'Sees the same menus as a top manager but cannot save, delete, send, approve or download Excel files. Receives no AlimTalk or phone notifications and is never in an approval line.',
 ];

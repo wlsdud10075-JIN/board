@@ -30,4 +30,7 @@ return [
     'download' => 'Download',
     'count_unit' => '',           // English: "N vehicles" — unit handled inline
     'won_currency' => 'KRW',
+    // Viewer (read-only) account (2026-12-03)
+    'viewer_read_only' => 'Viewer (read-only) accounts cannot save, delete, send, approve or download Excel files.',
+    'viewer_badge' => 'Viewer · read-only',
 ];

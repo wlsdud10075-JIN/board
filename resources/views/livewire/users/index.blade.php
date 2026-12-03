@@ -25,6 +25,9 @@ new #[Layout('components.layouts.app')] class extends Component {
     public string $tier = 'user';
     /** 결재 직급 — admin: 부장·상무·대표 / manager: 팀장. 직급마다 1명(지정하면 기존 보유자 해제). 2026-11-04 Jin */
     public string $approval_title = '';
+
+    /** 👁️ 뷰어(읽기 전용) — 최고관리자에게만 · 시스템관리자만 켜고 끈다(Jin 2026-12-03). */
+    public bool $is_viewer = false;
     public bool $is_active = true;
     public ?string $car_erp_salesman_id = null;
     public string $car_erp_salesman_email = '';   // 연동 B 영업 매칭 오버라이드(car-erp 이메일이 로그인과 다를 때)
@@ -165,7 +168,7 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     public function openCreate(): void
     {
-        $this->reset(['editingId', 'name', 'email', 'phone', 'region', 'password', 'tier', 'approval_title', 'car_erp_salesman_id', 'car_erp_salesman_email', 'respond_agent_email']);
+        $this->reset(['editingId', 'name', 'email', 'phone', 'region', 'password', 'tier', 'approval_title', 'is_viewer', 'car_erp_salesman_id', 'car_erp_salesman_email', 'respond_agent_email']);
         $this->role = 'sales';
         $this->is_active = true;
         $this->showForm = true;
@@ -188,6 +191,7 @@ new #[Layout('components.layouts.app')] class extends Component {
         $this->role = $u->role;
         $this->tier = $u->permission;
         $this->approval_title = (string) $u->approval_title;
+        $this->is_viewer = (bool) $u->is_viewer;
         $this->is_active = $u->is_active;
         $this->car_erp_salesman_id = $u->car_erp_salesman_id !== null ? (string) $u->car_erp_salesman_id : null;
         $this->car_erp_salesman_email = $u->car_erp_salesman_email ?? '';
@@ -199,7 +203,7 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     public function close(): void
     {
-        $this->reset(['showForm', 'editingId', 'name', 'email', 'phone', 'region', 'password', 'tier', 'approval_title', 'car_erp_salesman_id', 'car_erp_salesman_email', 'respond_agent_email']);
+        $this->reset(['showForm', 'editingId', 'name', 'email', 'phone', 'region', 'password', 'tier', 'approval_title', 'is_viewer', 'car_erp_salesman_id', 'car_erp_salesman_email', 'respond_agent_email']);
         $this->role = 'sales';
         $this->is_active = true;
     }
@@ -262,6 +266,14 @@ new #[Layout('components.layouts.app')] class extends Component {
         if (! (($this->tier === 'admin' && in_array($title, User::TOP_TITLES, true)) || ($this->tier === 'manager' && $title === User::TEAM_LEADER))) {
             $title = null;
         }
+        // 👁️ 뷰어 표시 — 시스템관리자만 바꾼다(다른 사람이 저장하면 기존 값 보존), 최고관리자가 아니면 꺼짐. 뷰어는 결재 직급을 갖지 않는다.
+        $viewer = $this->actorIsSuper() ? $this->is_viewer : (bool) ($target?->is_viewer ?? false);
+        if ($this->tier !== 'admin') {
+            $viewer = false;
+        }
+        if ($viewer) {
+            $title = null;
+        }
         if ($this->tier === 'admin') {
             $this->role = 'manager';   // 최고관리자는 role 무관 — ERP 처럼 「관리」로 고정(영업 격리·영업 매핑이 남지 않게)
         }
@@ -283,12 +295,16 @@ new #[Layout('components.layouts.app')] class extends Component {
             $data['password'] = $this->password; // 'hashed' cast
         }
 
-        $before = $target ? ['permission' => $target->permission, 'approval_title' => $target->approval_title] : null;
+        $before = $target ? ['permission' => $target->permission, 'approval_title' => $target->approval_title, 'is_viewer' => (bool) $target->is_viewer] : null;
         if ($target) {
             $target->update($data);
         } else {
             $data['email_verified_at'] = now();
             $target = User::create($data);
+        }
+        if ((bool) $target->is_viewer !== $viewer) {
+            $target->is_viewer = $viewer;   // 🚫 fillable 밖 — 여기서만 대입
+            $target->save();
         }
         $this->detachStaleSharing($target);
         $this->logTierChange($target, $before);
@@ -302,8 +318,8 @@ new #[Layout('components.layouts.app')] class extends Component {
     /** 등급·결재 직급이 바뀌면 감사 행(Jin 「board 모든 행위는 기록」). 신규 계정은 user 가 아닐 때만. */
     private function logTierChange(User $target, ?array $before): void
     {
-        $after = ['permission' => $target->permission, 'approval_title' => $target->approval_title];
-        if ($before === $after || ($before === null && $after === ['permission' => 'user', 'approval_title' => null])) {
+        $after = ['permission' => $target->permission, 'approval_title' => $target->approval_title, 'is_viewer' => (bool) $target->is_viewer];
+        if ($before === $after || ($before === null && $after === ['permission' => 'user', 'approval_title' => null, 'is_viewer' => false])) {
             return;
         }
         \App\Models\BoardAuditLog::create([
@@ -445,7 +461,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                             </td>
                             <td class="text-gray-600">{{ $u->email }}</td>
                             <td>
-                                @if ($u->isSuper())<span class="badge badge-red">{{ __('nav.perm.super') }}</span> @elseif ($u->isTopManager())<span class="badge badge-red">{{ __('nav.perm.admin') }}</span> @elseif ($u->isWorkManager())<span class="badge badge-amber">{{ __('nav.perm.manager') }}</span> @endif
+                                @if ($u->isSuper())<span class="badge badge-red">{{ __('nav.perm.super') }}</span> @elseif ($u->isTopManager())<span class="badge badge-red">{{ __('nav.perm.admin') }}</span>@if ($u->isViewer())<span class="badge badge-amber ml-1" data-viewer-badge>{{ __('users.viewer_short') }}</span>@endif @elseif ($u->isWorkManager())<span class="badge badge-amber">{{ __('nav.perm.manager') }}</span> @endif
                                 @if ($u->approval_title)<span class="badge badge-gray">{{ __('users.title_badge', ['title' => $u->approval_title]) }}</span>@endif
                                 <span class="badge {{ $u->isManager() ? 'badge-purple' : 'badge-blue' }}">{{ $this->roleLabel($u->role) }}</span>
                             </td>
@@ -546,6 +562,13 @@ new #[Layout('components.layouts.app')] class extends Component {
                     @error('tier') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
 
                     @if ($tier === 'admin')
+                        @if ($this->actorIsSuper())
+                            <label class="mt-3 flex items-center gap-2 text-sm text-gray-700">
+                                <input type="checkbox" wire:model.live="is_viewer" data-viewer-checkbox> {{ __('users.viewer_label') }}
+                            </label>
+                            <p class="mt-1 text-xs text-gray-400">{{ __('users.viewer_note') }}</p>
+                        @endif
+                        @if (! $is_viewer)
                         <label class="label-base mt-3">{{ __('users.label_approval_title') }}</label>
                         <select class="input-base" wire:model="approval_title">
                             <option value="">{{ __('users.title_none') }}</option>
@@ -554,6 +577,7 @@ new #[Layout('components.layouts.app')] class extends Component {
                             @endforeach
                         </select>
                         <p class="mt-1 text-xs text-gray-400">{{ __('users.title_hint') }}</p>
+                        @endif
                     @elseif ($tier === 'manager')
                         {{-- 체크박스는 bool 로 바인딩돼 문자열 칸엔 안 맞는다 — select 로 --}}
                         <label class="label-base mt-3">{{ __('users.label_approval_title') }}</label>

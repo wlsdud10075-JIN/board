@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\IntegrationEvent;
+use App\Support\ViewerGuard;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -835,6 +836,10 @@ class CarErpReadService
 
     private function send(string $method, string $path, array $query, ?array $payload): array
     {
+        // 👁️ 뷰어(읽기 전용) — ERP 로 쓰는 호출(GET 아닌 것)은 입구에서 막는다(ERP 는 board DB 가드 밖이다). 조회(GET)는 지나간다.
+        if (strtoupper($method) !== 'GET') {
+            ViewerGuard::deny();
+        }
         if (! $this->configured()) {
             return ['ok' => false, 'status' => 0, 'data' => null, 'reason' => 'not_configured'];
         }

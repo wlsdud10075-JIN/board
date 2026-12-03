@@ -86,6 +86,7 @@ class User extends Authenticatable // implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'is_viewer' => 'boolean',
             'car_erp_salesman_id' => 'integer',
             'portal_seen_at' => 'datetime',   // 상단 종(요청 결과) 마지막 열람 시각
             'push_notified_at' => 'datetime', // 웹푸시 스케줄러 커서(보낸 기준 시각) — 열람 시각과 별개 축
@@ -120,6 +121,16 @@ class User extends Authenticatable // implements MustVerifyEmail
         return $this->permission === 'admin';
     }
 
+    /**
+     * 👁️ 뷰어(읽기 전용) — 최고관리자와 같은 메뉴 · 같은 범위를 보되 아무것도 바꾸지 못한다 (Jin 2026-12-03, 싼카 사외이사 · car-erp 미러).
+     * 표시는 **최고관리자 계정에만** 뜻이 있다(다른 등급에 켜져 있어도 무시). 쓰기는 `App\Support\ViewerGuard` 가 한 곳에서 막는다.
+     * 🚫 `$fillable` 에 넣지 않는다 — 사용자관리에서 시스템관리자가 직접 대입할 때만 바뀐다. 결재선 · 알림 수신에서 빠진다.
+     */
+    public function isViewer(): bool
+    {
+        return $this->permission === 'admin' && (bool) $this->is_viewer;
+    }
+
     /** 등급 순위 — super 4 · admin 3 · manager 2 · user 1. 「위 등급 계정은 아래 등급이 못 건드린다」 판정용. */
     public function tierRank(): int
     {
@@ -142,7 +153,7 @@ class User extends Authenticatable // implements MustVerifyEmail
     /** 업무일지 결재선에 들어가는 사람 — 팀장 지정 업무관리자 또는 직급 있는 최고관리자. */
     public function isJournalApprover(): bool
     {
-        return $this->is_active && (
+        return $this->is_active && ! $this->isViewer() && (
             ($this->isWorkManager() && $this->approval_title === self::TEAM_LEADER)
             || ($this->isTopManager() && in_array($this->approval_title, self::TOP_TITLES, true))
         );

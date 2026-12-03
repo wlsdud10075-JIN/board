@@ -77,6 +77,9 @@ new #[Layout('components.layouts.app')] class extends Component {
     /** 바이어가 많아지면 특정 바이어까지 스크롤해야 한다 → 이름 부분일치로 좁힌다. */
     public string $buyerSearch = '';
 
+    /** 클레임 탭 검색(바이어 · 차량번호 · 차대번호 한 칸, 2026-12-03 Jin) — board 표만 거르므로 ERP 재호출 없음. */
+    public string $claimSearch = '';
+
     /** 판매내역 차량번호/차대번호 검색(2026-11-10 클레임 접수 진입점) — 거래완료는 기본 숨김이라 **검색 중엔 서버 제외를 풀고** 전량에서 찾는다. */
     public string $vehicleSearch = '';
 
@@ -96,7 +99,7 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     public array $salesDetail = [];           // 판매내역 펼침용 per-vehicle (바이어별 차량 리스트)
 
-    private const TABS = ['finance', 'receivables', 'inventory', 'sales', 'settlements', 'shipping', 'savings'];
+    private const TABS = ['finance', 'receivables', 'inventory', 'sales', 'settlements', 'shipping', 'savings', 'claims'];
 
     /** 적립금 종류 → lang 키. 모르는 값은 원문(ERP 가 종류를 늘려도 조용히 사라지지 않게). */
     public const SAVINGS_TYPES = ['EARNED', 'USED', 'REFUND', 'ADJUSTMENT', 'CANCELLED'];
@@ -328,6 +331,45 @@ new #[Layout('components.layouts.app')] class extends Component {
             ->get(['car_erp_vehicle_id', 'status'])->mapWithKeys(fn ($c) => [(int) $c->car_erp_vehicle_id => $c->statusLabel()])->all();
     }
 
+    /**
+     * 포털 「클레임」 탭(2026-12-03 Jin «클레임 받았던 바이어들만 얼마를 받았는지») — 이 포털 주인(접수 명의 영업 `salesman_user_id`)의
+     * 클레임을 바이어별로 묶는다. 받은 금액 = **최종 승인된 확정 금액**(`decision=approved` 의 `confirmed_amount`, 클레임 통화별 합) —
+     * 반려·진행 중은 0 으로 세지 않고 건수만. 클레임이 없는 바이어는 안 나온다. board 클레임 표만 본다(ERP 호출 없음).
+     *
+     * @return list<array{buyer:string, claims:\Illuminate\Support\Collection, received:array<string,float>, in_progress:int, rejected:int}>
+     */
+    public function claimBuyers(): array
+    {
+        $uid = ($this->viewingUser() ?? Auth::user())->id;
+        $claims = \App\Models\Claim::where('salesman_user_id', $uid)->latest('id')->get();
+        // 검색 — 바이어 이름 · 차량번호(공백 무시) · 차대번호 부분일치. 바이어가 맞으면 그 바이어 건 전부, 차가 맞으면 그 건만.
+        $q = preg_replace('/\s+/u', '', mb_strtolower(trim($this->claimSearch)));
+        if ($q !== '') {
+            $claims = $claims->filter(fn ($c) => str_contains(preg_replace('/\s+/u', '', mb_strtolower((string) $c->buyer_name)), $q)
+                || str_contains(mb_strtolower(preg_replace('/\s+/u', '', (string) $c->vehicle_number)), $q)
+                || str_contains(mb_strtolower((string) $c->vin), $q));
+        }
+
+        return $claims->groupBy(fn ($c) => $c->car_erp_buyer_id ? 'id:'.$c->car_erp_buyer_id : 'name:'.mb_strtolower(trim((string) $c->buyer_name)))
+            ->map(function ($group) {
+                $received = [];
+                foreach ($group as $c) {
+                    if ($c->decision === \App\Models\Claim::APPROVED && $c->confirmed_amount !== null) {
+                        $cur = $c->claim_currency ?: ($c->sale_currency ?: '');
+                        $received[$cur] = ($received[$cur] ?? 0) + (float) $c->confirmed_amount;
+                    }
+                }
+
+                return [
+                    'buyer' => (string) ($group->first()->buyer_name ?: ''),
+                    'claims' => $group,
+                    'received' => $received,
+                    'in_progress' => $group->filter(fn ($c) => $c->decision === null && $c->status !== \App\Models\Claim::CLOSED)->count(),
+                    'rejected' => $group->where('decision', \App\Models\Claim::REJECTED)->count(),
+                ];
+            })->values()->all();
+    }
+
     public function setTab(string $tab): void
     {
         if (! in_array($tab, self::TABS, true)) {
@@ -552,6 +594,8 @@ new #[Layout('components.layouts.app')] class extends Component {
             'sales', 'settlements' => $svc->byBuyer($email),
             // 적립금(2026-10-29 ③) = 같은 by-buyer 행의 `savings_balances[]`(ERP 가 동봉). 이력은 펼칠 때 1건씩(toggleSavings).
             'savings' => $svc->byBuyer($email),
+            // 클레임(2026-12-03 Jin) = board 클레임 표만 본다(ERP 호출 없음) — 목록은 화면이 claimBuyers() 로 그린다.
+            'claims' => ['ok' => true, 'status' => 200, 'data' => null, 'reason' => null],
             'shipping' => $this->loadShipping($email, $svc),
             default => $svc->finance($email),
         };
@@ -1397,6 +1441,8 @@ new #[Layout('components.layouts.app')] class extends Component {
             : (strtolower($method) === 'container' ? 'container' : 'roro').'_'.$kind;   // roro_contract / container_invoice_packing ...
 
         $res = $this->svc()->document($type, $ids, $this->salesmanEmail());
+        // 서류 받기 기록(Jin 2026-12-03 — 뷰어 「서류 열람은 허용, 기록은 남긴다」, board 는 모든 행위를 남긴다). 파일 내용은 안 남긴다.
+        $this->logErpWrite('erp_document_download', ['type' => $type], $ids, ['ok' => $res['ok'] ?? false, 'status' => $res['status'] ?? null]);
         if (! ($res['ok'] ?? false)) {
             // 실패 이유를 car-erp 응답 코드 그대로 구분한다(§10 서명요청과 같은 방식).
             // ⚠️ 예전엔 sales_contract 실패를 전부 "동일 바이어" 로 안내했는데, 실제로는 403(car-erp
@@ -1590,7 +1636,7 @@ new #[Layout('components.layouts.app')] class extends Component {
 
     {{-- 탭 --}}
     <div class="mb-3 flex flex-wrap gap-1">
-        @php $tabLabels = ['finance' => __('portal.tab.finance'), 'receivables' => __('portal.tab.receivables'), 'inventory' => __('portal.tab.inventory'), 'sales' => __('portal.tab.sales'), 'settlements' => __('portal.tab.settlements'), 'shipping' => '🚢 '.__('portal.tab.shipping'), 'savings' => __('portal.tab.savings')]; if ($this->settlementHidden()) { unset($tabLabels['settlements']); } @endphp
+        @php $tabLabels = ['finance' => __('portal.tab.finance'), 'receivables' => __('portal.tab.receivables'), 'inventory' => __('portal.tab.inventory'), 'sales' => __('portal.tab.sales'), 'settlements' => __('portal.tab.settlements'), 'shipping' => '🚢 '.__('portal.tab.shipping'), 'savings' => __('portal.tab.savings'), 'claims' => __('portal.tab.claims')]; if ($this->settlementHidden()) { unset($tabLabels['settlements']); } @endphp
         @foreach ($tabLabels as $key => $label)
             <button wire:click="setTab('{{ $key }}')"
                 class="rounded-md border px-3 py-1.5 text-[13px] font-semibold {{ $tab === $key ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white' : 'border-gray-300 bg-white text-gray-600' }}">{{ $label }}</button>
@@ -2464,6 +2510,52 @@ new #[Layout('components.layouts.app')] class extends Component {
                 </div>
             @empty
                 <div class="py-8 text-center text-gray-400">{{ __('portal.savings_no_buyers') }}</div>
+            @endforelse
+
+        @elseif ($tab === 'claims')
+            {{-- 클레임(2026-12-03 Jin) — 클레임이 있었던 바이어만, 바이어별로 받은 금액(최종 승인 확정 금액, 통화별 합) + 건별 줄. board 클레임 표만 본다. --}}
+            @php $clq = trim($claimSearch); @endphp
+            <div class="mb-3 flex flex-wrap items-center gap-3">
+                <input class="input-base w-auto max-w-[260px] text-[12px]" wire:model.live.debounce.300ms="claimSearch"
+                       placeholder="{{ __('portal.claims_search_ph') }}">
+            </div>
+            <p class="mb-3 text-[11px] text-gray-400">{{ __('portal.claims_hint') }}</p>
+            @forelse ($this->claimBuyers() as $g)
+                {{-- 판매내역 탭처럼 바이어별로 접었다 폈다(기본 접힘, 검색 중엔 펼침). --}}
+                <div class="card-sm mb-2" wire:key="clb-{{ $loop->index }}-{{ md5($clq) }}" x-data="{ open: {{ $clq !== '' ? 'true' : 'false' }} }">
+                    <button type="button" class="flex w-full flex-wrap items-center gap-2 text-left font-bold text-gray-800" @click="open = !open">
+                        <span class="w-3 text-gray-400" x-text="open ? '▼' : '▶'"></span>
+                        🧑 {{ $g['buyer'] ?: __('portal.buyer_unassigned_paren') }} <span class="text-xs font-normal text-gray-400">· {{ __('portal.claims_count', ['count' => $g['claims']->count()]) }}</span>
+                        @if ($g['in_progress'] > 0)<span class="badge badge-purple">{{ __('portal.claims_in_progress', ['count' => $g['in_progress']]) }}</span>@endif
+                        @if ($g['rejected'] > 0)<span class="badge badge-gray">{{ __('portal.claims_rejected', ['count' => $g['rejected']]) }}</span>@endif
+                        <span class="ml-auto flex flex-wrap items-center gap-1.5 text-[13px]">
+                            <span class="text-[11px] font-normal text-gray-500">{{ __('portal.claims_received_total') }}</span>
+                            @forelse ($g['received'] as $cur => $amt)
+                                <span class="whitespace-nowrap rounded bg-red-50 px-2 py-0.5 text-[12px] font-semibold text-rose-800">{{ $cur }} {{ number_format($amt, fmod($amt, 1.0) === 0.0 ? 0 : 2) }}</span>
+                            @empty
+                                <span class="text-gray-300">—</span>
+                            @endforelse
+                        </span>
+                    </button>
+                    <div x-show="open" x-cloak class="mt-2 overflow-x-auto">
+                        <table class="tbl tbl-center">
+                            <thead><tr><th>{{ __('portal.claims_col_date') }}</th><th>{{ __('portal.col_vehicle') }}</th><th>{{ __('portal.claims_col_status') }}</th><th>{{ __('portal.claims_col_claimed') }}</th><th>{{ __('portal.claims_col_received') }}</th></tr></thead>
+                            <tbody>
+                                @foreach ($g['claims'] as $c)
+                                    <tr>
+                                        <td class="whitespace-nowrap text-gray-500">{{ $c->created_at?->format('Y-m-d') }}</td>
+                                        <td class="whitespace-nowrap text-gray-700">{{ \App\Support\Plate::show($c->vehicle_number) ?? '—' }}</td>
+                                        <td class="whitespace-nowrap"><span class="badge {{ $c->statusBadge() }}">{{ $c->statusLabel() }}</span></td>
+                                        <td class="whitespace-nowrap text-gray-600">{{ $c->amountDisplay('claim_amount') }}</td>
+                                        <td class="whitespace-nowrap font-semibold {{ $c->decision === \App\Models\Claim::APPROVED ? 'text-rose-700' : 'text-gray-400' }}">{{ $c->decision === \App\Models\Claim::APPROVED ? $c->amountDisplay('confirmed_amount') : ($c->decision === \App\Models\Claim::REJECTED ? __('portal.claims_none_paid') : '—') }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            @empty
+                <div class="py-8 text-center text-gray-400">{{ $clq !== '' ? __('portal.claims_search_empty') : __('portal.claims_empty') }}</div>
             @endforelse
 
         @else
