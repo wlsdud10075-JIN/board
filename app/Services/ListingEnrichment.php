@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\Region;
+use App\Support\ViewerGuard;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
@@ -72,6 +73,7 @@ class ListingEnrichment
      */
     public function fromSsancar(string $url): array
     {
+        ViewerGuard::deny();   // 👁️ 외부 조회 — try 밖(삼켜지면 「추출 실패」로 보인다)
         try {
             $res = Http::timeout(8)->get($url);
         } catch (\Throwable) {
@@ -150,6 +152,8 @@ class ListingEnrichment
      */
     private static function encarRequest(int $timeout): PendingRequest
     {
+        ViewerGuard::deny();   // 👁️ 뷰어는 외부 조회(엔카)를 하지 않는다 — 박스 한도·차단 위험을 쓰는 호출(Jin 2026-12-03)
+
         return Http::timeout($timeout)->withHeaders([
             'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
             'Referer' => 'http://www.encar.com/',

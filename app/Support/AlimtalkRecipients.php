@@ -156,7 +156,7 @@ class AlimtalkRecipients
     /** 역할 그룹 → 활성 사용자 쿼리(단일 출처). role 줄은 등급 「일반」만 — 등급 줄과 겹치지 않게. */
     private static function groupQuery(string $group)
     {
-        $q = User::query()->where('is_active', true);
+        $q = User::query()->where('is_active', true)->where('is_viewer', false);   // 👁️ 뷰어(읽기 전용)는 알림을 받지 않는다(Jin 2026-12-03)
 
         return match ($group) {
             'super' => $q->where('permission', 'super'),
@@ -186,7 +186,7 @@ class AlimtalkRecipients
 
     public static function userIsPickable(int $id): bool
     {
-        return User::query()->whereKey($id)->where('is_active', true)->exists();
+        return User::query()->whereKey($id)->where('is_active', true)->where('is_viewer', false)->exists();
     }
 
     /**
@@ -206,7 +206,7 @@ class AlimtalkRecipients
             } elseif (isset(self::GROUPS[$token])) {
                 $out = $out->concat(self::groupQuery($token)->get());
             } elseif (($id = self::userIdOf($token)) !== null) {
-                $out = $out->concat(User::query()->whereKey($id)->where('is_active', true)->get());
+                $out = $out->concat(User::query()->whereKey($id)->where('is_active', true)->where('is_viewer', false)->get());
             }
         }
 

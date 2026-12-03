@@ -300,6 +300,17 @@
             </div>
         </header>
         <main class="flex-1 overflow-auto bg-gray-50">
+            {{-- 👁️ 뷰어(읽기 전용) 계정 — 화면 위 띠 + 막힌 동작 안내(Jin 2026-12-03, ERP 미러). 저장 · 삭제 · 발송 · 결재는 서버가 막는다. --}}
+            @if (auth()->user()?->isViewer())
+                <div class="border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-center text-xs font-medium text-amber-800" data-viewer-banner>
+                    {{ __('common.viewer_badge') }} — {{ __('common.viewer_read_only') }}
+                </div>
+                <div x-data="{ msg: '', t: null }"
+                     x-on:viewer-blocked.window="msg = $event.detail.message ?? @js(__('common.viewer_read_only')); clearTimeout(t); t = setTimeout(() => msg = '', 3500)"
+                     x-show="msg" x-cloak x-on:click="msg = ''"
+                     class="fixed right-4 top-4 z-[90] max-w-sm cursor-pointer rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 shadow-lg"
+                     x-text="msg"></div>
+            @endif
             {{ $slot }}
         </main>
     </div>

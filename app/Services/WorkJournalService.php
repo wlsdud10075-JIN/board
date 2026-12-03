@@ -350,7 +350,7 @@ class WorkJournalService
     {
         $holders = [];
         foreach (User::JOURNAL_LINE as $title) {
-            $holders[$title] = User::where('approval_title', $title)->where('is_active', true)
+            $holders[$title] = User::where('approval_title', $title)->where('is_active', true)->where('is_viewer', false)   // 👁️ 뷰어는 결재선에 없다
                 ->where('permission', $title === User::TEAM_LEADER ? 'manager' : 'admin')->orderBy('id')->first();
         }
         if (! collect(User::TOP_TITLES)->contains(fn ($t) => $holders[$t] !== null)) {

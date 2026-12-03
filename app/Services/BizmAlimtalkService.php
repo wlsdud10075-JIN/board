@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\AlimtalkLog;
 use App\Support\AlimtalkConfig;
 use App\Support\AlimtalkTemplates;
+use App\Support\ViewerGuard;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -41,6 +42,8 @@ class BizmAlimtalkService
      */
     public function send(string $code, string $phone, array $vars = [], array $context = [], array $buttons = []): AlimtalkLog
     {
+        ViewerGuard::deny();   // 👁️ 뷰어(읽기 전용)는 발송하지 않는다 — DB 기록보다 먼저 나가는 일이라 입구에서
+
         $phone = $this->normalizePhone($phone);
 
         // 🚨 로컬 테스트 안전장치 — local 환경에서 ALIMTALK_TEST_PHONE 설정 시 모든 발송 수신자를 그 번호로 강제.

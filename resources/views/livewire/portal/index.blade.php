@@ -1397,6 +1397,8 @@ new #[Layout('components.layouts.app')] class extends Component {
             : (strtolower($method) === 'container' ? 'container' : 'roro').'_'.$kind;   // roro_contract / container_invoice_packing ...
 
         $res = $this->svc()->document($type, $ids, $this->salesmanEmail());
+        // 서류 받기 기록(Jin 2026-12-03 — 뷰어 「서류 열람은 허용, 기록은 남긴다」, board 는 모든 행위를 남긴다). 파일 내용은 안 남긴다.
+        $this->logErpWrite('erp_document_download', ['type' => $type], $ids, ['ok' => $res['ok'] ?? false, 'status' => $res['status'] ?? null]);
         if (! ($res['ok'] ?? false)) {
             // 실패 이유를 car-erp 응답 코드 그대로 구분한다(§10 서명요청과 같은 방식).
             // ⚠️ 예전엔 sales_contract 실패를 전부 "동일 바이어" 로 안내했는데, 실제로는 403(car-erp

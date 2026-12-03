@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\ViewerGuard;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -150,6 +151,7 @@ class RespondIoService
     /** 처리 후 승격 필드를 reset 값(No)으로 → 다음 폴에서 같은 신호 재매칭 방지. */
     public function resetPromote(?string $contactId): void
     {
+        ViewerGuard::deny();   // 👁️ 뷰어(읽기 전용)는 바이어에게 보내거나 respond.io 를 바꾸지 않는다
         if (! $this->configured() || empty($contactId)) {
             return;
         }
@@ -163,6 +165,7 @@ class RespondIoService
     /** outbound — 바이어에게 텍스트 전송. POST contact/id:{id}/message {message:{type:text}}. */
     public function sendText(?string $contactId, string $text): bool
     {
+        ViewerGuard::deny();   // 👁️ 뷰어(읽기 전용)는 바이어에게 보내거나 respond.io 를 바꾸지 않는다
         if (! $this->configured() || empty($contactId) || $text === '') {
             return false;
         }
@@ -176,6 +179,7 @@ class RespondIoService
     /** outbound — 바이어에게 미디어(image/video/file) 전송 (presigned URL). */
     public function sendAttachment(?string $contactId, string $type, string $url): bool
     {
+        ViewerGuard::deny();   // 👁️ 뷰어(읽기 전용)는 바이어에게 보내거나 respond.io 를 바꾸지 않는다
         if (! $this->configured() || empty($contactId) || $url === '') {
             return false;
         }
@@ -189,6 +193,7 @@ class RespondIoService
     /** 처리 후 회신 필드를 '대기'로 리셋 → 같은 바이어의 다음 차를 받을 준비(직렬화). */
     public function resetVerdict(?string $contactId): void
     {
+        ViewerGuard::deny();   // 👁️ 뷰어(읽기 전용)는 바이어에게 보내거나 respond.io 를 바꾸지 않는다
         if (! $this->configured() || empty($contactId)) {
             return;
         }
