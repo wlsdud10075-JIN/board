@@ -1,0 +1,13 @@
+{"slug":"portal-read","base":"http://localhost:8003","login":{"email":"guide-demo@local.test"},"viewport":"wide",
+ "steps":[
+  {"goto":"/portal"},{"wait":1500},
+  {"clickText":"클레임","in":"button.rounded-md"},{"wait":2000},
+  {"clickText":"GUIDE SAMPLE TRADING","in":"button"},{"wait":800},
+  {"shot":"_i-claims","full":false},
+  {"clickText":"English","in":"button"},{"wait":2500},
+  {"goto":"/portal"},{"wait":1500},
+  {"clickText":"Claims","in":"button.rounded-md"},{"wait":2000},
+  {"clickText":"GUIDE SAMPLE TRADING","in":"button"},{"wait":800},
+  {"shot":"_j-claims-en","full":false},
+  {"clickText":"한국어","in":"button"},{"wait":2000}
+ ]}
