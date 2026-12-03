@@ -307,7 +307,7 @@
             <div x-data="{ msg: '', t: null }"
                  x-on:viewer-blocked.window="msg = $event.detail.message ?? @js(__('common.viewer_read_only')); clearTimeout(t); t = setTimeout(() => msg = '', 3500)"
                  x-show="msg" x-cloak x-on:click="msg = ''"
-                 class="fixed right-4 top-4 z-[90] max-w-sm cursor-pointer rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 shadow-lg"
+                 class="fixed right-4 top-4 max-w-sm cursor-pointer rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 shadow-lg" style="z-index: 9999"
                  x-text="msg"></div>
         @endif
         <main class="flex-1 overflow-auto bg-gray-50">
